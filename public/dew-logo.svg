@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <!-- Definitions for subtle depth & gradient -->
+  <defs>
+    <radialGradient id="dewWhiteBg" cx="45%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="85%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </radialGradient>
+    <linearGradient id="dewRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#db141c" />
+      <stop offset="100%" stop-color="#b80c14" />
+    </linearGradient>
+    <filter id="dewShadow" x="-10%" y="-10%" width="120%" height="125%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Outer Ellipse with Red Border -->
+  <g filter="url(#dewShadow)">
+    <!-- Base Background -->
+    <ellipse cx="160" cy="100" rx="145" ry="86" fill="url(#dewWhiteBg)" stroke="url(#dewRed)" stroke-width="7" />
+    <!-- Subtle Inner Rim -->
+    <ellipse cx="160" cy="100" rx="139" ry="80" fill="none" stroke="#fecaca" stroke-width="1.5" opacity="0.6" />
+  </g>
+
+  <!-- Letters "DE" -->
+  <g fill="url(#dewRed)">
+    <text 
+      x="160" 
+      y="78" 
+      font-family="'Arial Black', 'Impact', 'Montserrat', 'Helvetica Neue', sans-serif" 
+      font-weight="900" 
+      font-size="62" 
+      letter-spacing="4" 
+      text-anchor="middle"
+    >DE</text>
+  </g>
+
+  <!-- Stylized "W" with Horizontal Crossbar and 3 Dots -->
+  <g stroke="url(#dewRed)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Horizontal Crossbar spanning across -->
+    <line x1="50" y1="94" x2="270" y2="94" stroke-width="8" />
+
+    <!-- Stylized W lines -->
+    <polyline 
+      points="74,94 116,148 160,94 204,148 246,94" 
+      fill="none" 
+      stroke-width="12" 
+    />
+  </g>
+
+  <!-- Three Characteristic Red Dots of the DEW Emblem -->
+  <circle cx="116" cy="116" r="6.5" fill="url(#dewRed)" />
+  <circle cx="204" cy="116" r="6.5" fill="url(#dewRed)" />
+  <circle cx="160" cy="154" r="6.5" fill="url(#dewRed)" />
+</svg>

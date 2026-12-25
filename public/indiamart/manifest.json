@@ -1,0 +1,1407 @@
+{
+  "total": 48,
+  "failed": [],
+  "images": [
+    {
+      "id": "im-15",
+      "category": "components",
+      "title": "Guide Roller Assembly",
+      "filename": "15-product-jpeg.jpg",
+      "publicPath": "/indiamart/components/15-product-jpeg.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/ANDROID/Default/2025/2/487417714/DZ/ZG/VF/779629/product-jpeg-1000x1000.jpg",
+      "originalAlts": [
+        "Guide Roller Assembly"
+      ],
+      "sourcePages": [
+        "automobile-parts"
+      ],
+      "bytes": 216063,
+      "sha256": "dcb43faff97bbaf1",
+      "width": 1000,
+      "height": 750
+    },
+    {
+      "id": "im-16",
+      "category": "traub-bar",
+      "title": "Troub Precision Machined Components",
+      "filename": "16-traub-components.jpg",
+      "publicPath": "/indiamart/traub-bar/16-traub-components.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/BR/LU/MY-779629/traub-components-1000x1000.jpg",
+      "originalAlts": [
+        "Troub Precision Machined Components"
+      ],
+      "sourcePages": [
+        "photos",
+        "traub-component"
+      ],
+      "bytes": 14146,
+      "sha256": "91ba4e62e5865f08",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "id": "im-17",
+      "category": "components",
+      "title": "Speedo Body Adapter",
+      "filename": "17-speedo-body-adapter.jpg",
+      "publicPath": "/indiamart/components/17-speedo-body-adapter.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/CT/TK/MY-779629/speedo-body-adapter-1000x1000.jpg",
+      "originalAlts": [
+        "Speedo Body Adapter"
+      ],
+      "sourcePages": [
+        "photos",
+        "speedo-body-adapter"
+      ],
+      "bytes": 87614,
+      "sha256": "f1524a1f2162d439",
+      "width": 1000,
+      "height": 750
+    },
+    {
+      "id": "im-18",
+      "category": "traub-bar",
+      "title": "Traub Turned Component",
+      "filename": "18-traub-turned-component.jpg",
+      "publicPath": "/indiamart/traub-bar/18-traub-turned-component.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/CV/VO/MY-779629/traub-turned-component-1000x1000.jpg",
+      "originalAlts": [
+        "Traub Turned Component"
+      ],
+      "sourcePages": [
+        "photos",
+        "traub-turned-component"
+      ],
+      "bytes": 52168,
+      "sha256": "f17bdbe6514ddedb",
+      "width": 1000,
+      "height": 669
+    },
+    {
+      "id": "im-19",
+      "category": "components",
+      "title": "Speedo Body Adapter",
+      "filename": "19-speedo-body-adapter.jpg",
+      "publicPath": "/indiamart/components/19-speedo-body-adapter.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/DG/BI/MY-779629/speedo-body-adapter-1000x1000.jpg",
+      "originalAlts": [
+        "Speedo Body Adapter"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 28917,
+      "sha256": "d5241e17afc670ab",
+      "width": 750,
+      "height": 1000
+    },
+    {
+      "id": "im-20",
+      "category": "cnc",
+      "title": "Cnc Turning Job Work",
+      "filename": "20-cnc-machine-job-work.png",
+      "publicPath": "/indiamart/cnc/20-cnc-machine-job-work.png",
+      "sourceUrl": "https://5.imimg.com/data5/EC/XO/MY-779629/cnc-machine-job-work-1000x1000.png",
+      "originalAlts": [
+        "Cnc Turning Job Work"
+      ],
+      "sourcePages": [
+        "cnc-machine-job-work",
+        "photos"
+      ],
+      "bytes": 179924,
+      "sha256": "3d2e24368d7c439e",
+      "width": 560,
+      "height": 577
+    },
+    {
+      "id": "im-21",
+      "category": "cnc",
+      "title": "CNC Turned Components",
+      "filename": "21-product-jpeg.jpg",
+      "publicPath": "/indiamart/cnc/21-product-jpeg.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/FB/QQ/DF/ANDROID-779629/product-jpeg-1000x1000.jpg",
+      "originalAlts": [
+        "CNC Turned Components"
+      ],
+      "sourcePages": [
+        "cnc-turned-component",
+        "photos"
+      ],
+      "bytes": 70740,
+      "sha256": "70e46a5ab5ba257d",
+      "width": 1000,
+      "height": 563
+    },
+    {
+      "id": "im-22",
+      "category": "traub-bar",
+      "title": "Troub Precision Machined Components",
+      "filename": "22-precision-machined-components.jpg",
+      "publicPath": "/indiamart/traub-bar/22-precision-machined-components.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/GR/AH/MY-779629/precision-machined-components-1000x1000.jpg",
+      "originalAlts": [
+        "Troub Precision Machined Components"
+      ],
+      "sourcePages": [
+        "photos",
+        "traub-component"
+      ],
+      "bytes": 99832,
+      "sha256": "f534acd7d20e2bc7",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "id": "im-23",
+      "category": "components",
+      "title": "Gear Shift Rail",
+      "filename": "23-shift-rail.jpg",
+      "publicPath": "/indiamart/components/23-shift-rail.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/IP/YV/MY-779629/shift-rail-1000x1000.jpg",
+      "originalAlts": [
+        "Gear Shift Rail"
+      ],
+      "sourcePages": [
+        "photos",
+        "shift-rail"
+      ],
+      "bytes": 54879,
+      "sha256": "62da83e393d044a9",
+      "width": 1000,
+      "height": 750
+    },
+    {
+      "id": "im-24",
+      "category": "cnc",
+      "title": "CNC Turned Component",
+      "filename": "24-product-jpeg.jpg",
+      "publicPath": "/indiamart/cnc/24-product-jpeg.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/IV/HI/LX/ANDROID-779629/product-jpeg-1000x1000.jpg",
+      "originalAlts": [
+        "CNC Turned Component",
+        "CNC Turned Components"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 242153,
+      "sha256": "9e216af4413ecfc2",
+      "width": 750,
+      "height": 1000
+    },
+    {
+      "id": "im-25",
+      "category": "cnc",
+      "title": "CNC Turn Components",
+      "filename": "25-iron-forgings-components.jpg",
+      "publicPath": "/indiamart/cnc/25-iron-forgings-components.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/LE/XE/MY-779629/iron-forgings-components-1000x1000.jpg",
+      "originalAlts": [
+        "CNC Turn Components"
+      ],
+      "sourcePages": [
+        "iron-forgings-components",
+        "photos"
+      ],
+      "bytes": 56163,
+      "sha256": "10e3f958549a91a8",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-26",
+      "category": "cnc",
+      "title": "CNC Turned Components",
+      "filename": "26-product-jpeg.jpg",
+      "publicPath": "/indiamart/cnc/26-product-jpeg.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/NB/QC/RE/ANDROID-779629/product-jpeg-1000x1000.jpg",
+      "originalAlts": [
+        "CNC Turned Components"
+      ],
+      "sourcePages": [
+        "cnc-turned-component",
+        "photos"
+      ],
+      "bytes": 118390,
+      "sha256": "d8cdc1697a616209",
+      "width": 1000,
+      "height": 563
+    },
+    {
+      "id": "im-27",
+      "category": "components",
+      "title": "Flange Precision Component",
+      "filename": "27-flange-precision-component.jpg",
+      "publicPath": "/indiamart/components/27-flange-precision-component.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/OF/HG/MY-779629/flange-precision-component-1000x1000.jpg",
+      "originalAlts": [
+        "Flange Precision Component"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "automotive-turned-precision-machined-component",
+        "flange-precision-component",
+        "photos",
+        "products"
+      ],
+      "bytes": 37166,
+      "sha256": "7a9bcf3765dd8a1a",
+      "width": 1000,
+      "height": 750
+    },
+    {
+      "id": "im-28",
+      "category": "materials",
+      "title": "CNC Turned Parts Manufacturers",
+      "filename": "28-cnc-turning-machining-service-material-stainless-steel-ss.png",
+      "publicPath": "/indiamart/materials/28-cnc-turning-machining-service-material-stainless-steel-ss.png",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2022/1/ZA/MP/VF/779629/cnc-turning-machining-service-material-stainless-steel-ss--1000x1000.png",
+      "originalAlts": [
+        "CNC Turned Parts Manufacturers"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 611922,
+      "sha256": "f3e042e09498594d",
+      "width": 746,
+      "height": 500
+    },
+    {
+      "id": "im-29",
+      "category": "components",
+      "title": "Cold Forging and Machining",
+      "filename": "29-cold-forging-and-machining.jpg",
+      "publicPath": "/indiamart/components/29-cold-forging-and-machining.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2022/4/DE/JL/GF/779629/cold-forging-and-machining-1000x1000.jpg",
+      "originalAlts": [
+        "Cold Forging and Machining"
+      ],
+      "sourcePages": [
+        "automobile-parts"
+      ],
+      "bytes": 14145,
+      "sha256": "b4d43e1bd073a99b",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "id": "im-30",
+      "category": "vmc",
+      "title": "VMC Machine Job Work",
+      "filename": "30-vmc-machine-job-work.jpg",
+      "publicPath": "/indiamart/vmc/30-vmc-machine-job-work.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2022/5/ND/FR/PJ/779629/vmc-machine-job-work-1000x1000.jpeg",
+      "originalAlts": [
+        "VMC Machine Job Work"
+      ],
+      "sourcePages": [
+        "cnc-machining-services",
+        "photos"
+      ],
+      "bytes": 20476,
+      "sha256": "d1cdf3d1b39fb229",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "id": "im-31",
+      "category": "vmc",
+      "title": "VMC Machine Job Work",
+      "filename": "31-vmc-machine-job-work.jpg",
+      "publicPath": "/indiamart/vmc/31-vmc-machine-job-work.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2022/5/WY/YL/GE/779629/vmc-machine-job-work-1000x1000.jpeg",
+      "originalAlts": [
+        "VMC Machine Job Work"
+      ],
+      "sourcePages": [
+        "cnc-machining-services",
+        "photos"
+      ],
+      "bytes": 31708,
+      "sha256": "32ee09d4f3ee831e",
+      "width": 600,
+      "height": 600
+    },
+    {
+      "id": "im-32",
+      "category": "components",
+      "title": "Brass Machined Components",
+      "filename": "32-brass-machined-components.png",
+      "publicPath": "/indiamart/components/32-brass-machined-components.png",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469257363/GZ/IW/JA/779629/brass-machined-components-1000x1000.png",
+      "originalAlts": [
+        "Brass Machined Components"
+      ],
+      "sourcePages": [
+        "brass-machined-components",
+        "photos"
+      ],
+      "bytes": 554615,
+      "sha256": "e3a1055ff61cd0dc",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-33",
+      "category": "materials",
+      "title": "Vmc Machine Job Work Service",
+      "filename": "33-vmc-machining-service-material-titanium.jpg",
+      "publicPath": "/indiamart/materials/33-vmc-machining-service-material-titanium.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469257485/SO/RT/BF/779629/vmc-machining-service-material-titanium-1000x1000.jpg",
+      "originalAlts": [
+        "Vmc Machine Job Work Service",
+        "Vmc Machined Component Job Work Services"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 65488,
+      "sha256": "27be8ecbfa98be6c",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-34",
+      "category": "vmc",
+      "title": "VMC Machine Job Work",
+      "filename": "34-vmc-machine-job-work-services.jpg",
+      "publicPath": "/indiamart/vmc/34-vmc-machine-job-work-services.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469260666/MF/ID/UH/779629/vmc-machine-job-work-services-1000x1000.jpg",
+      "originalAlts": [
+        "VMC Machine Job Work"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "automotive-turned-precision-machined-component",
+        "cnc-machining-services",
+        "photos",
+        "products"
+      ],
+      "bytes": 45029,
+      "sha256": "c8e7dad38937d2cd",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-35",
+      "category": "cnc",
+      "title": "Cnc Turning Job Work",
+      "filename": "35-cnc-turning-jobwork-service.jpg",
+      "publicPath": "/indiamart/cnc/35-cnc-turning-jobwork-service.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469260855/GC/WY/GA/779629/cnc-turning-jobwork-service-1000x1000.jpg",
+      "originalAlts": [
+        "Cnc Turning Job Work"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "automotive-turned-precision-machined-component",
+        "cnc-machine-job-work",
+        "photos",
+        "products"
+      ],
+      "bytes": 67499,
+      "sha256": "6c15cf6957c4da18",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-36",
+      "category": "cnc",
+      "title": "CNC Machine Component",
+      "filename": "36-cnc-machine-component.jpg",
+      "publicPath": "/indiamart/cnc/36-cnc-machine-component.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469261286/GK/FK/MA/779629/cnc-machine-component-1000x1000.jpg",
+      "originalAlts": [
+        "CNC Machine Component",
+        "Stainless Steel Bush"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 112507,
+      "sha256": "f0dc8586daec8a7b",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-38",
+      "category": "components",
+      "title": "Npt Hex Bushing",
+      "filename": "38-npt-hex-bushing.jpg",
+      "publicPath": "/indiamart/components/38-npt-hex-bushing.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469261606/TE/KD/QB/779629/npt-hex-bushing-1000x1000.jpg",
+      "originalAlts": [
+        "Npt Hex Bushing"
+      ],
+      "sourcePages": [
+        "npt-bush",
+        "photos"
+      ],
+      "bytes": 38838,
+      "sha256": "c309a106b32c7973",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-39",
+      "category": "components",
+      "title": "Flange Precision Component",
+      "filename": "39-flange-precision-component.png",
+      "publicPath": "/indiamart/components/39-flange-precision-component.png",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469313663/JW/IA/WS/779629/flange-precision-component-1000x1000.png",
+      "originalAlts": [
+        "Flange Precision Component"
+      ],
+      "sourcePages": [
+        "flange-precision-component",
+        "photos"
+      ],
+      "bytes": 303989,
+      "sha256": "ea15257aee28494f",
+      "width": 1000,
+      "height": 736
+    },
+    {
+      "id": "im-40",
+      "category": "components",
+      "title": "Forged & Machined Automotive Components",
+      "filename": "40-forged-machined-automotive-components.png",
+      "publicPath": "/indiamart/components/40-forged-machined-automotive-components.png",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469313871/MZ/NS/NT/779629/forged-machined-automotive-components-1000x1000.png",
+      "originalAlts": [
+        "Forged & Machined Automotive Components"
+      ],
+      "sourcePages": [
+        "forged-machined-automotive-components",
+        "photos"
+      ],
+      "bytes": 438706,
+      "sha256": "c2144a7f73192485",
+      "width": 1000,
+      "height": 726
+    },
+    {
+      "id": "im-41",
+      "category": "components",
+      "title": "Gear Shift Rail",
+      "filename": "41-gear-shift-rail.png",
+      "publicPath": "/indiamart/components/41-gear-shift-rail.png",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469314130/RS/TB/VP/779629/gear-shift-rail-1000x1000.png",
+      "originalAlts": [
+        "Gear Shift Rail"
+      ],
+      "sourcePages": [
+        "photos",
+        "shift-rail"
+      ],
+      "bytes": 255625,
+      "sha256": "41e4c244da08edce",
+      "width": 1000,
+      "height": 735
+    },
+    {
+      "id": "im-42",
+      "category": "materials",
+      "title": "VMC Machining , Material - Aluminum",
+      "filename": "42-vmc-machining-service-material-aluminum.jpg",
+      "publicPath": "/indiamart/materials/42-vmc-machining-service-material-aluminum.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469314487/HK/IN/VV/779629/vmc-machining-service-material-aluminum-1000x1000.jpg",
+      "originalAlts": [
+        "VMC Machining , Material - Aluminum"
+      ],
+      "sourcePages": [
+        "automobile-parts"
+      ],
+      "bytes": 33465,
+      "sha256": "0812074253672557",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-43",
+      "category": "materials",
+      "title": "Vmc Machining Service Material Galvanized Iron Gi",
+      "filename": "43-vmc-machining-service-material-galvanized-iron-gi.jpg",
+      "publicPath": "/indiamart/materials/43-vmc-machining-service-material-galvanized-iron-gi.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469314612/DS/WY/UX/779629/vmc-machining-service-material-galvanized-iron-gi-1000x1000.jpg",
+      "originalAlts": [
+        "New Item",
+        "Vmc Machining Service Material Cast Iron"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 45857,
+      "sha256": "d33a9980971ffb63",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-44",
+      "category": "materials",
+      "title": "Vmc Machining Service Material Copper",
+      "filename": "44-vmc-machining-service-material-copper.jpg",
+      "publicPath": "/indiamart/materials/44-vmc-machining-service-material-copper.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469314735/YL/AA/MM/779629/vmc-machining-service-material-copper-1000x1000.jpg",
+      "originalAlts": [
+        "Vmc Machining Service Material Copper"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 62998,
+      "sha256": "2eed7aa72dddf26e",
+      "width": 1000,
+      "height": 749
+    },
+    {
+      "id": "im-45",
+      "category": "materials",
+      "title": "Vmc Machined Components Job Work",
+      "filename": "45-vmc-machining-service-material-brass.jpg",
+      "publicPath": "/indiamart/materials/45-vmc-machining-service-material-brass.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469314848/KD/EP/UL/779629/vmc-machining-service-material-brass-1000x1000.jpg",
+      "originalAlts": [
+        "Vmc Machined Components Job Work"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 55512,
+      "sha256": "66e68cffed452a28",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-46",
+      "category": "materials",
+      "title": "CNC Turning Machining, Material - Mild Steel (MS)",
+      "filename": "46-cnc-turning-machining-service-material-mild-steel-ms.jpg",
+      "publicPath": "/indiamart/materials/46-cnc-turning-machining-service-material-mild-steel-ms.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469314977/PK/SM/XL/779629/cnc-turning-machining-service-material-mild-steel-ms-1000x1000.jpg",
+      "originalAlts": [
+        "CNC Turning Machining, Material - Mild Steel (MS)"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 44426,
+      "sha256": "ef19dba34926a348",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-47",
+      "category": "materials",
+      "title": "VMC Machining , Material - Stainless Steel (SS)",
+      "filename": "47-vmc-machining-service-material-stainless-steel-ss.jpg",
+      "publicPath": "/indiamart/materials/47-vmc-machining-service-material-stainless-steel-ss.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469315140/MV/SW/LK/779629/vmc-machining-service-material-stainless-steel-ss-1000x1000.jpg",
+      "originalAlts": [
+        "VMC Machining , Material - Stainless Steel (SS)"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 90911,
+      "sha256": "c884e43a151bbc16",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-48",
+      "category": "components",
+      "title": "Automotive Turned Components",
+      "filename": "48-automotive-turned-components.png",
+      "publicPath": "/indiamart/components/48-automotive-turned-components.png",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469315538/MF/RL/OI/779629/automotive-turned-components-1000x1000.png",
+      "originalAlts": [
+        "Automotive Turned Components"
+      ],
+      "sourcePages": [
+        "automotive-turned-components",
+        "photos"
+      ],
+      "bytes": 551763,
+      "sha256": "48f519cc196e041d",
+      "width": 1000,
+      "height": 831
+    },
+    {
+      "id": "im-49",
+      "category": "vmc",
+      "title": "VMC Machined Components",
+      "filename": "49-vmc-machined-components.png",
+      "publicPath": "/indiamart/vmc/49-vmc-machined-components.png",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469315916/NQ/FH/AB/779629/vmc-machined-components-1000x1000.png",
+      "originalAlts": [
+        "VMC Machined Components"
+      ],
+      "sourcePages": [
+        "photos",
+        "vmc-machined-components"
+      ],
+      "bytes": 413603,
+      "sha256": "9c2657923de19977",
+      "width": 1000,
+      "height": 785
+    },
+    {
+      "id": "im-51",
+      "category": "cnc",
+      "title": "Precision Job Work",
+      "filename": "51-precision-job-work.jpg",
+      "publicPath": "/indiamart/cnc/51-precision-job-work.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469316247/XY/JM/BZ/779629/precision-job-work-1000x1000.jpg",
+      "originalAlts": [
+        "Precision Job Work"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 41529,
+      "sha256": "db5156305ddb5d5d",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-52",
+      "category": "cnc",
+      "title": "Machine Job Work",
+      "filename": "52-machine-job-work.jpg",
+      "publicPath": "/indiamart/cnc/52-machine-job-work.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469316537/MP/WD/DF/779629/machine-job-work-1000x1000.jpg",
+      "originalAlts": [
+        "Machine Job Work"
+      ],
+      "sourcePages": [
+        "machine-job-work",
+        "photos"
+      ],
+      "bytes": 86708,
+      "sha256": "86e94fc5d1feeaea",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-53",
+      "category": "cnc",
+      "title": "Brass CNC Turned Bush",
+      "filename": "53-brass-cnc-turned-bush.jpg",
+      "publicPath": "/indiamart/cnc/53-brass-cnc-turned-bush.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469316674/OJ/GG/TA/779629/brass-cnc-turned-bush-1000x1000.jpg",
+      "originalAlts": [
+        "Brass CNC Turned Bush"
+      ],
+      "sourcePages": [
+        "brass-cnc-turned-bush",
+        "photos"
+      ],
+      "bytes": 19744,
+      "sha256": "1bc93bc0c70cb7b4",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-54",
+      "category": "cnc",
+      "title": "CNC Turning Job Works",
+      "filename": "54-cnc-turning-jobwork-service.png",
+      "publicPath": "/indiamart/cnc/54-cnc-turning-jobwork-service.png",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/11/469318029/TA/WY/HQ/779629/cnc-turning-jobwork-service-1000x1000.png",
+      "originalAlts": [
+        "CNC Turning Job Works",
+        "Cnc Turning Part Job Work"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 247446,
+      "sha256": "fca03dc6ae0568d3",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-56",
+      "category": "vmc",
+      "title": "4 Axis Vmc Machined Components",
+      "filename": "56-4-axis-vmc-machined-components.jpg",
+      "publicPath": "/indiamart/vmc/56-4-axis-vmc-machined-components.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/SELLER/Default/2024/9/454443532/VQ/SJ/VE/779629/4-axis-vmc-machined-components-1000x1000.jpeg",
+      "originalAlts": [
+        "4 Axis Vmc Machined Components",
+        "VMC Machine Job Work"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 41065,
+      "sha256": "33138a0304c9262e",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-58",
+      "category": "traub-bar",
+      "title": "Traub Machined Component",
+      "filename": "58-traub-machined-component.jpg",
+      "publicPath": "/indiamart/traub-bar/58-traub-machined-component.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/TR/OV/UL/SELLER-779629/traub-machined-component-1000x1000.jpg",
+      "originalAlts": [
+        "Traub Machined Component"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 77687,
+      "sha256": "419e40476621d24c",
+      "width": 1000,
+      "height": 606
+    },
+    {
+      "id": "im-59",
+      "category": "components",
+      "title": "Mild Steel Reducing Bush",
+      "filename": "59-stainless-steel-reducing-bush.png",
+      "publicPath": "/indiamart/components/59-stainless-steel-reducing-bush.png",
+      "sourceUrl": "https://5.imimg.com/data5/TY/GQ/MY-779629/stainless-steel-reducing-bush-1000x1000.png",
+      "originalAlts": [
+        "Mild Steel Reducing Bush"
+      ],
+      "sourcePages": [
+        "photos",
+        "stainless-steel-reducing-bush"
+      ],
+      "bytes": 186179,
+      "sha256": "8e0bad957816186c",
+      "width": 500,
+      "height": 500
+    },
+    {
+      "id": "im-60",
+      "category": "components",
+      "title": "Forged & Machined Automotive Components",
+      "filename": "60-forged.jpg",
+      "publicPath": "/indiamart/components/60-forged.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/UD/CP/MY-779629/forged-1000x1000.jpg",
+      "originalAlts": [
+        "Forged & Machined Automotive Components"
+      ],
+      "sourcePages": [
+        "forged-machined-automotive-components",
+        "photos"
+      ],
+      "bytes": 68335,
+      "sha256": "9dc9085c8e2db3cc",
+      "width": 1000,
+      "height": 750
+    },
+    {
+      "id": "im-61",
+      "category": "traub-bar",
+      "title": "CNC Bar Feeder Machined Component",
+      "filename": "61-cnc-bar-feeder-machined-component.jpg",
+      "publicPath": "/indiamart/traub-bar/61-cnc-bar-feeder-machined-component.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/UK/GX/LY/SELLER-779629/cnc-bar-feeder-machined-component-1000x1000.jpg",
+      "originalAlts": [
+        "CNC Bar Feeder Machined Component"
+      ],
+      "sourcePages": [
+        "desaiengineeringworkspune",
+        "about-us",
+        "aboutus",
+        "aluminium-turned-machined-components",
+        "automobile-parts",
+        "automotive-turned-components",
+        "automotive-turned-precision-machined-component",
+        "brass-cnc-turned-bush",
+        "brass-machined-components",
+        "cnc-machine-job-work",
+        "cnc-machining-services",
+        "cnc-turned-component",
+        "cnc-turning-job-work",
+        "cnc-turning-job-works",
+        "flange-precision-component",
+        "forged-machined-automotive-components",
+        "hexagonal-stainless-steel-bush",
+        "hydraulic-hose-connector",
+        "iron-forgings-components",
+        "machine-job-work",
+        "npt-bush",
+        "photos",
+        "precision-job-work",
+        "products",
+        "profile",
+        "shift-rail",
+        "speedo-body-adapter",
+        "stainless-steel-bush",
+        "stainless-steel-reducing-bush",
+        "traub-component",
+        "traub-turned-component",
+        "vmc-machine-job-work-service",
+        "vmc-machine-job-work",
+        "vmc-machined-components"
+      ],
+      "bytes": 93373,
+      "sha256": "ae1b46a653ce4a62",
+      "width": 1000,
+      "height": 606
+    },
+    {
+      "id": "im-62",
+      "category": "components",
+      "title": "Aluminium Turned & Machined Components",
+      "filename": "62-a.jpg",
+      "publicPath": "/indiamart/components/62-a.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/WJ/YG/MY-779629/a-1000x1000.jpg",
+      "originalAlts": [
+        "Aluminium Turned & Machined Components"
+      ],
+      "sourcePages": [
+        "aluminium-turned-machined-components",
+        "photos"
+      ],
+      "bytes": 66124,
+      "sha256": "d2b2228bbbe6047c",
+      "width": 1000,
+      "height": 669
+    },
+    {
+      "id": "im-63",
+      "category": "vmc",
+      "title": "VMC Machine Job Work",
+      "filename": "63-vmc-machine-job-work.jpg",
+      "publicPath": "/indiamart/vmc/63-vmc-machine-job-work.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/WK/LQ/MY-779629/vmc-machine-job-work-1000x1000.jpg",
+      "originalAlts": [
+        "VMC Machine Job Work"
+      ],
+      "sourcePages": [
+        "cnc-machining-services",
+        "photos"
+      ],
+      "bytes": 76882,
+      "sha256": "0cde1fcd71632af8",
+      "width": 1000,
+      "height": 750
+    },
+    {
+      "id": "im-64",
+      "category": "components",
+      "title": "Hydraulic Hose Connector",
+      "filename": "64-hydraulic-hose-connector.jpg",
+      "publicPath": "/indiamart/components/64-hydraulic-hose-connector.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/XG/VJ/MY-779629/hydraulic-hose-connector-1000x1000.jpg",
+      "originalAlts": [
+        "Hydraulic Hose Connector"
+      ],
+      "sourcePages": [
+        "hydraulic-hose-connector",
+        "photos"
+      ],
+      "bytes": 66150,
+      "sha256": "52ae9269c2b8997c",
+      "width": 1000,
+      "height": 1000
+    },
+    {
+      "id": "im-65",
+      "category": "cnc",
+      "title": "Cnc Turning Job Work",
+      "filename": "65-cnc-machine-job-work.jpg",
+      "publicPath": "/indiamart/cnc/65-cnc-machine-job-work.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/YD/GG/MY-779629/cnc-machine-job-work-1000x1000.jpg",
+      "originalAlts": [
+        "Cnc Turning Job Work"
+      ],
+      "sourcePages": [
+        "cnc-machine-job-work",
+        "photos"
+      ],
+      "bytes": 62808,
+      "sha256": "05c678667ebd9d3b",
+      "width": 1000,
+      "height": 750
+    },
+    {
+      "id": "im-68",
+      "category": "components",
+      "title": "Ss Bush",
+      "filename": "68-ss-bush.jpg",
+      "publicPath": "/indiamart/components/68-ss-bush.jpg",
+      "sourceUrl": "https://5.imimg.com/data5/YU/TH/MY-779629/ss-bush-500x500.jpg",
+      "originalAlts": [],
+      "sourcePages": [
+        "photos"
+      ],
+      "bytes": 30518,
+      "sha256": "66d679544f873ba0",
+      "width": 500,
+      "height": 500
+    }
+  ]
+}
