@@ -1,7 +1,12 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useId, useMemo, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ChevronDown } from 'lucide-react';
 import { COMPANY_FACTS } from '../data/verifiedCompanyData';
+
+interface DewLogoHeroSectionProps {
+  variant?: 'hero' | 'splash';
+  onComplete?: () => void;
+}
 
 function buildGearPath(
   cx: number,
@@ -153,18 +158,33 @@ function PrecisionGear({
   );
 }
 
-export default function DewLogoHeroSection() {
+export default function DewLogoHeroSection({
+  variant = 'hero',
+  onComplete,
+}: DewLogoHeroSectionProps) {
+  const isSplash = variant === 'splash';
   const reduced = Boolean(useReducedMotion());
+  const uid = useId().replace(/:/g, '');
+  const bgId = `dewWhiteBg-${uid}`;
+  const redId = `dewRed-${uid}`;
+  const clipId = `dewEmblemClip-${uid}`;
+  const beamId = `dewSweepBeam-${uid}`;
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
 
+  useEffect(() => {
+    if (!isSplash || !onComplete) return;
+    const timer = window.setTimeout(onComplete, reduced ? 700 : 2600);
+    return () => window.clearTimeout(timer);
+  }, [isSplash, onComplete, reduced]);
+
   // Subtle GPU-composited fade & scale as user scrolls down into the cinematic scroll stage
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], reduced ? [1, 1] : [1, 0.15]);
-  const contentScale = useTransform(scrollYProgress, [0, 0.85], reduced ? [1, 1] : [1, 0.94]);
-  const contentY = useTransform(scrollYProgress, [0, 0.85], reduced ? [0, 0] : [0, 36]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], reduced || isSplash ? [1, 1] : [1, 0.15]);
+  const contentScale = useTransform(scrollYProgress, [0, 0.85], reduced || isSplash ? [1, 1] : [1, 0.94]);
+  const contentY = useTransform(scrollYProgress, [0, 0.85], reduced || isSplash ? [0, 0] : [0, 36]);
 
   const scrollToCinematicStage = () => {
     const el = document.getElementById('cinematic-stage');
@@ -174,10 +194,17 @@ export default function DewLogoHeroSection() {
   };
 
   return (
-    <section
+    <motion.section
       ref={sectionRef}
       aria-label="Desai Engineering Works emblem animation"
-      className="relative w-full min-h-[calc(var(--vh,100vh)-84px)] bg-[#050912] border-b border-slate-300/12 flex flex-col items-center justify-center overflow-hidden px-5 sm:px-8 py-12 select-none"
+      initial={isSplash ? { opacity: 1 } : undefined}
+      exit={isSplash ? { opacity: 0, scale: reduced ? 1 : 1.03 } : undefined}
+      transition={isSplash ? { duration: reduced ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] } : undefined}
+      className={
+        isSplash
+          ? 'fixed inset-0 z-[100] w-full h-full bg-[#050912] flex flex-col items-center justify-center overflow-hidden px-5 sm:px-8 py-12 select-none'
+          : 'relative w-full min-h-[calc(var(--vh,100vh)-84px)] bg-[#050912] border-b border-slate-300/12 flex flex-col items-center justify-center overflow-hidden px-5 sm:px-8 py-12 select-none'
+      }
     >
       {/* Subtle architectural blueprint grid & electric-blue vignette */}
       <div className="absolute inset-0 bg-blueprint-grid opacity-35 pointer-events-none" />
@@ -201,19 +228,19 @@ export default function DewLogoHeroSection() {
           aria-hidden="true"
         >
           <defs>
-            <radialGradient id="topHeroWhiteBg" cx="45%" cy="40%" r="65%">
+            <radialGradient id={bgId} cx="45%" cy="40%" r="65%">
               <stop offset="0%" stopColor="#ffffff" />
               <stop offset="85%" stopColor="#f8fafc" />
               <stop offset="100%" stopColor="#e2e8f0" />
             </radialGradient>
-            <linearGradient id="topHeroRed" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id={redId} x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#e01822" />
               <stop offset="100%" stopColor="#b80c14" />
             </linearGradient>
-            <clipPath id="topHeroEmblemClip">
+            <clipPath id={clipId}>
               <ellipse cx="300" cy="140" rx="142" ry="83" />
             </clipPath>
-            <linearGradient id="topHeroSweepBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+            <linearGradient id={beamId} x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="rgba(59,130,246,0)" />
               <stop offset="32%" stopColor="rgba(59,130,246,0.28)" />
               <stop offset="50%" stopColor="rgba(255,255,255,0.68)" />
@@ -288,7 +315,7 @@ export default function DewLogoHeroSection() {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             style={{ transformOrigin: '300px 140px' }}
           >
-            <ellipse cx="300" cy="140" rx="145" ry="86" fill="url(#topHeroWhiteBg)" />
+            <ellipse cx="300" cy="140" rx="145" ry="86" fill={`url(#${bgId})`} />
 
             <motion.ellipse
               cx="300"
@@ -296,7 +323,7 @@ export default function DewLogoHeroSection() {
               rx="145"
               ry="86"
               fill="none"
-              stroke="url(#topHeroRed)"
+              stroke={`url(#${redId})`}
               strokeWidth="8"
               initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
               animate={{ pathLength: 1 }}
@@ -319,7 +346,7 @@ export default function DewLogoHeroSection() {
             <motion.text
               x="300"
               y="119"
-              fill="url(#topHeroRed)"
+              fill={`url(#${redId})`}
               fontFamily="'Arial Black', 'Impact', sans-serif"
               fontWeight="900"
               fontSize="62"
@@ -337,7 +364,7 @@ export default function DewLogoHeroSection() {
               y1="134"
               x2="408"
               y2="134"
-              stroke="url(#topHeroRed)"
+              stroke={`url(#${redId})`}
               strokeWidth="8"
               strokeLinecap="round"
               initial={reduced ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
@@ -349,7 +376,7 @@ export default function DewLogoHeroSection() {
             <motion.polyline
               points="216,134 258,188 300,134 342,188 384,134"
               fill="none"
-              stroke="url(#topHeroRed)"
+              stroke={`url(#${redId})`}
               strokeWidth="12"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -368,7 +395,7 @@ export default function DewLogoHeroSection() {
                 cx={dot.cx}
                 cy={dot.cy}
                 r="6"
-                fill="url(#topHeroRed)"
+                fill={`url(#${redId})`}
                 initial={reduced ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.28, delay: dot.delay, ease: [0.22, 1, 0.36, 1] }}
@@ -378,13 +405,13 @@ export default function DewLogoHeroSection() {
 
             {/* Repeating subtle electric-blue specular sweep across the emblem */}
             {!reduced && (
-              <g clipPath="url(#topHeroEmblemClip)">
+              <g clipPath={`url(#${clipId})`}>
                 <motion.rect
                   x="0"
                   y="30"
                   width="110"
                   height="220"
-                  fill="url(#topHeroSweepBeam)"
+                  fill={`url(#${beamId})`}
                   transform="skewX(-24)"
                   initial={{ x: -120, opacity: 0 }}
                   animate={{ x: 640, opacity: [0, 1, 1, 0] }}
@@ -433,25 +460,46 @@ export default function DewLogoHeroSection() {
           </motion.p>
         </motion.div>
 
-        {/* Smooth scroll invitation directly into the Cinematic Scroll Stage below */}
-        <motion.button
-          type="button"
-          onClick={scrollToCinematicStage}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 1.5 }}
-          className="mt-10 glass-pill min-h-[44px] inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-blue-400/70 transition-colors cursor-pointer"
-        >
-          <span>Scroll down to explore</span>
-          <motion.span
-            animate={reduced ? undefined : { y: [0, 3, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-            className="inline-flex"
+        {isSplash ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, delay: reduced ? 0 : 1.0 }}
+            className="mt-10 flex flex-col items-center gap-3"
           >
-            <ChevronDown className="w-4 h-4 text-blue-400" />
-          </motion.span>
-        </motion.button>
+            <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] text-blue-300/80">
+              Welcome — Opening Your Workspace
+            </p>
+            {onComplete && (
+              <button
+                type="button"
+                onClick={onComplete}
+                className="glass-pill rounded-full px-5 py-2 text-xs font-medium text-slate-300 hover:text-white hover:border-blue-400/70 transition-colors cursor-pointer"
+              >
+                Skip intro
+              </button>
+            )}
+          </motion.div>
+        ) : (
+          <motion.button
+            type="button"
+            onClick={scrollToCinematicStage}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 1.5 }}
+            className="mt-10 glass-pill min-h-[44px] inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium text-slate-200 hover:text-white hover:border-blue-400/70 transition-colors cursor-pointer"
+          >
+            <span>Scroll down to explore</span>
+            <motion.span
+              animate={reduced ? undefined : { y: [0, 3, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+              className="inline-flex"
+            >
+              <ChevronDown className="w-4 h-4 text-blue-400" />
+            </motion.span>
+          </motion.button>
+        )}
       </motion.div>
-    </section>
+    </motion.section>
   );
 }

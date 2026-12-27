@@ -171,7 +171,13 @@ function StarPicker({
   );
 }
 
-export default function CustomerPortalPage({ onNavigate }: { onNavigate: (page: PageId) => void }) {
+export default function CustomerPortalPage({
+  onNavigate,
+  onCustomerLogin,
+}: {
+  onNavigate: (page: PageId) => void;
+  onCustomerLogin?: () => void;
+}) {
   const { user, loading: authLoading, logout, updateProfile } = useAuth();
   const { refreshCatalog } = useCatalog();
 
@@ -487,7 +493,10 @@ export default function CustomerPortalPage({ onNavigate }: { onNavigate: (page: 
       <CinematicAuthView
         variant="customer"
         onNavigate={onNavigate}
-        onSuccess={() => loadOverview()}
+        onSuccess={() => {
+          onCustomerLogin?.();
+          loadOverview();
+        }}
       />
     );
   }

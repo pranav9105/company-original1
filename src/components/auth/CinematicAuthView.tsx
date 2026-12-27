@@ -15,10 +15,10 @@ interface CinematicAuthViewProps {
 
 interface AuthProvidersStatus {
   googleConfigured: boolean;
+  googleRedirectUri?: string;
   smtpConfigured: boolean;
   adminEnvConfigured: boolean;
   adminClaimed: boolean;
-  demoLoginEnabled?: boolean;
 }
 
 type AuthMode = 'login' | 'register' | 'forgot' | 'reset' | 'claim_admin';
@@ -57,7 +57,7 @@ export default function CinematicAuthView({
   embeddedOnHome = false,
   onExploreWebsite,
 }: CinematicAuthViewProps) {
-  const { login, loginDemo, register, claimAdmin } = useAuth();
+  const { login, applySession, register, claimAdmin } = useAuth();
   const [mode, setMode] = useState<AuthMode>('login');
   const [providers, setProviders] = useState<AuthProvidersStatus | null>(null);
   const [videoReady, setVideoReady] = useState(false);
@@ -197,31 +197,70 @@ export default function CinematicAuthView({
     }
   };
 
-  const handleDemoLogin = async () => {
-    setError(null);
-    setNotice(null);
-    setBusy(true);
-    try {
-      await loginDemo();
-      onSuccess?.();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Demo login unavailable.');
-    } finally {
-      setBusy(false);
-    }
-  };
+  useEffect(() => {
+    const handleOAuthMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      const data = event.data as
+        | { type?: string; token?: string; user?: Parameters<typeof applySession>[1]; error?: string }
+        | null;
+      if (!data || typeof data !== 'object') return;
+      if (data.type === 'dew-google-auth' && data.token && data.user) {
+        setBusy(false);
+        setError(null);
+        setNotice(null);
+        applySession(data.token, data.user);
+        onSuccess?.();
+      } else if (data.type === 'dew-google-auth-error') {
+        setBusy(false);
+        setNotice(null);
+        setError(data.error || 'Google Sign-In failed. Please try again.');
+      }
+    };
+
+    window.addEventListener('message', handleOAuthMessage);
+    return () => window.removeEventListener('message', handleOAuthMessage);
+  }, [applySession, onSuccess]);
 
   const handleGoogleClick = () => {
     setError(null);
+    setNotice(null);
     if (!providers?.googleConfigured) {
       setNotice(
         'Google Sign-In requires GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in your server environment. Use email and password sign-in above.'
       );
       return;
     }
-    setNotice(
-      'Google OAuth credentials are detected. Complete the redirect URI callback configuration on your production domain to enable popup sign-in.'
+
+    if (providers.googleRedirectUri) {
+      try {
+        const expectedOrigin = new URL(providers.googleRedirectUri).origin;
+        if (window.location.origin !== expectedOrigin) {
+          setError(
+            `Google Sign-In must be started from ${expectedOrigin} (currently on ${window.location.origin}). Open ${expectedOrigin} and try again.`
+          );
+          return;
+        }
+      } catch {
+        // Let backend validate redirect URI
+      }
+    }
+
+    const width = 520;
+    const height = 640;
+    const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
+    const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
+    const popup = window.open(
+      '/api/auth/google',
+      'dew_google_oauth',
+      `width=${width},height=${height},left=${left},top=${top},popup=yes,resizable=yes,scrollbars=yes`
     );
+
+    if (!popup) {
+      setError('Popup was blocked by your browser. Please allow popups for this site and try again.');
+      return;
+    }
+
+    popup.focus();
   };
 
   const slide = HERO_SLIDES[activeSlide];
@@ -578,18 +617,6 @@ export default function CinematicAuthView({
               >
                 {submitLabel}
               </button>
-
-              {variant !== 'admin' && mode === 'login' && providers?.demoLoginEnabled !== false && (
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={handleDemoLogin}
-                  className="dl-stagger w-full py-2.5 px-4 rounded-full border border-[#F59A08]/60 bg-[#FFFBEB] hover:bg-[#FEF3C7] text-[#92400E] text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50"
-                  style={{ '--d': 5.3 } as React.CSSProperties}
-                >
-                  {busy ? 'Opening Demo...' : 'Continue with Demo Customer Login'}
-                </button>
-              )}
             </form>
 
             {variant !== 'admin' && mode === 'login' && (

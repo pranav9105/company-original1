@@ -5,6 +5,7 @@ import { DataProvider } from './contexts/DataContext';
 import SiteHeader from './components/layout/SiteHeader';
 import SiteFooter from './components/layout/SiteFooter';
 import AiAssistantWidget from './components/assistant/AiAssistantWidget';
+import DewLogoHeroSection from './components/DewLogoHeroSection';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import MachiningPage from './pages/MachiningPage';
@@ -47,7 +48,12 @@ function AppShell() {
   const { user, loading: authLoading } = useAuth();
   const [page, setPage] = useState<PageId>(() => parseHashPage());
   const [rfqComponent, setRfqComponent] = useState<string>('');
+  const [showLoginLogo, setShowLoginLogo] = useState(false);
   const reducedMotion = Boolean(useReducedMotion());
+
+  const handleCustomerLogin = useCallback(() => {
+    setShowLoginLogo(true);
+  }, []);
 
   const navigate = useCallback((target: PageId) => {
     setPage(target);
@@ -91,7 +97,11 @@ function AppShell() {
             transition={{ duration: reducedMotion ? 0.12 : 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
             {page === 'home' && (
-              <HomePage onNavigate={navigate} onRequestQuoteFor={requestQuoteFor} />
+              <HomePage
+                onNavigate={navigate}
+                onRequestQuoteFor={requestQuoteFor}
+                onCustomerLogin={handleCustomerLogin}
+              />
             )}
             {page === 'about' && <AboutPage onNavigate={navigate} />}
             {page === 'machining' && (
@@ -111,8 +121,19 @@ function AppShell() {
             {page === 'gallery' && <GalleryPage onNavigate={navigate} />}
             {page === 'careers' && <CareersPage onNavigate={navigate} />}
             {page === 'contact' && <ContactPage onNavigate={navigate} />}
-            {page === 'rfq' && <RfqPage onNavigate={navigate} initialComponent={rfqComponent} />}
-            {page === 'portal' && <CustomerPortalPage onNavigate={navigate} />}
+            {page === 'rfq' && (
+              <RfqPage
+                onNavigate={navigate}
+                initialComponent={rfqComponent}
+                onCustomerLogin={handleCustomerLogin}
+              />
+            )}
+            {page === 'portal' && (
+              <CustomerPortalPage
+                onNavigate={navigate}
+                onCustomerLogin={handleCustomerLogin}
+              />
+            )}
             {page === 'admin' && <AdminDashboardPage onNavigate={navigate} />}
           </motion.div>
         </AnimatePresence>
@@ -120,6 +141,15 @@ function AppShell() {
 
       {!isFullscreenAuth && <SiteFooter onNavigate={navigate} />}
       {!isFullscreenAuth && <AiAssistantWidget onNavigate={navigate} />}
+
+      <AnimatePresence>
+        {showLoginLogo && (
+          <DewLogoHeroSection
+            variant="splash"
+            onComplete={() => setShowLoginLogo(false)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

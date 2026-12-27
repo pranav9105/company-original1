@@ -10,9 +10,10 @@ import type { PageId, RfqItem } from '../lib/types';
 interface RfqPageProps {
   onNavigate: (page: PageId) => void;
   initialComponent?: string;
+  onCustomerLogin?: () => void;
 }
 
-export default function RfqPage({ onNavigate, initialComponent = '' }: RfqPageProps) {
+export default function RfqPage({ onNavigate, initialComponent = '', onCustomerLogin }: RfqPageProps) {
   const { user, loading: authLoading } = useAuth();
   const [form, setForm] = useState({
     contactName: user?.name || '',
@@ -115,7 +116,13 @@ export default function RfqPage({ onNavigate, initialComponent = '' }: RfqPagePr
   }
 
   if (!user) {
-    return <CinematicAuthView variant="rfq" onNavigate={onNavigate} />;
+    return (
+      <CinematicAuthView
+        variant="rfq"
+        onNavigate={onNavigate}
+        onSuccess={() => onCustomerLogin?.()}
+      />
+    );
   }
 
   return (

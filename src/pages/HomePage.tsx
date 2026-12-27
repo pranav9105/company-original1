@@ -19,9 +19,10 @@ const HOME_GALLERY_IDS = ['im-47', 'im-52', 'im-26', 'im-60', 'im-23', 'im-17'] 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
   onRequestQuoteFor: (componentName: string) => void;
+  onCustomerLogin?: () => void;
 }
 
-export default function HomePage({ onNavigate, onRequestQuoteFor }: HomePageProps) {
+export default function HomePage({ onNavigate, onRequestQuoteFor, onCustomerLogin }: HomePageProps) {
   const { user, loading: authLoading, logout } = useAuth();
   const { siteContent, products } = useCatalog();
   const [selectedModel, setSelectedModel] = useState<ComponentModelKey>('gear_blank');
@@ -48,7 +49,10 @@ export default function HomePage({ onNavigate, onRequestQuoteFor }: HomePageProp
         <CinematicAuthView
           variant="customer"
           onNavigate={onNavigate}
-          onSuccess={() => onNavigate('portal')}
+          onSuccess={() => {
+            onCustomerLogin?.();
+            onNavigate('portal');
+          }}
           embeddedOnHome
           onExploreWebsite={scrollToWebsite}
         />

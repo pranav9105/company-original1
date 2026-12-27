@@ -2122,7 +2122,7 @@ export default function AdminDashboardPage({ onNavigate }: { onNavigate: (page: 
                     </div>
                   </div>
                   <p className="text-xs text-slate-400 leading-relaxed">
-                    For production deployment, migrate persistence to MySQL/PostgreSQL, mount persistent storage for uploaded CAD drawings, configure <span className="font-tech text-slate-200">SMTP_*</span>, <span className="font-tech text-slate-200">ADMIN_EMAIL</span>, <span className="font-tech text-slate-200">ADMIN_PASSWORD</span>, and <span className="font-tech text-slate-200">SESSION_SECRET</span>, and set <span className="font-tech text-slate-200">ENABLE_DEMO_LOGIN=false</span>.
+                    For production deployment, migrate persistence to MySQL/PostgreSQL, mount persistent storage for uploaded CAD drawings, and configure <span className="font-tech text-slate-200">SMTP_*</span>, <span className="font-tech text-slate-200">ADMIN_EMAIL</span>, <span className="font-tech text-slate-200">ADMIN_PASSWORD</span>, and <span className="font-tech text-slate-200">SESSION_SECRET</span>.
                   </p>
                 </div>
               )}

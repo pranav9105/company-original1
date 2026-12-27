@@ -297,51 +297,300 @@ async function startServer() {
     streamCompanyBrochurePdf(res);
   });
 
-  const isDemoLoginEnabled = () => {
-    const flag = process.env.ENABLE_DEMO_LOGIN?.trim().toLowerCase();
-    if (flag === 'false' || flag === '0') return false;
-    if (flag === 'true' || flag === '1') return true;
-    return process.env.NODE_ENV !== 'production';
+  // ---------- Authentication ----------
+  const getGoogleOAuthConfig = (req: Request) => {
+    const clientId = process.env.GOOGLE_CLIENT_ID?.trim() || '';
+    const clientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim() || '';
+    const configuredAppUrl = process.env.APP_URL?.trim().replace(/\/+$/, '') || '';
+    const proto = (req.headers['x-forwarded-proto']?.toString().split(',')[0]?.trim()) || req.protocol || 'http';
+    const host = req.get('host') || `localhost:${PORT}`;
+    const baseUrl = configuredAppUrl || `${proto}://${host}`;
+    return {
+      clientId,
+      clientSecret,
+      baseUrl,
+      redirectUri: `${baseUrl}/api/auth/google/callback`,
+      configured: Boolean(clientId && clientSecret),
+      isSecure: baseUrl.startsWith('https://'),
+    };
   };
 
-  // ---------- Authentication ----------
-  app.get('/api/auth/providers', (_req, res) => {
+  const readCookieValue = (req: Request, name: string): string | null => {
+    const cookieHeader = req.headers.cookie;
+    if (!cookieHeader) return null;
+    for (const chunk of cookieHeader.split(';')) {
+      const idx = chunk.indexOf('=');
+      if (idx === -1) continue;
+      const key = chunk.slice(0, idx).trim();
+      if (key === name) {
+        return decodeURIComponent(chunk.slice(idx + 1).trim());
+      }
+    }
+    return null;
+  };
+
+  const safeJsonForInlineScript = (data: unknown) =>
+    JSON.stringify(data)
+      .replace(/</g, '\\u003c')
+      .replace(/>/g, '\\u003e')
+      .replace(/&/g, '\\u0026')
+      .replace(/\u2028/g, '\\u2028')
+      .replace(/\u2029/g, '\\u2029');
+
+  const escapeHtmlText = (value: string) =>
+    value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const sendGooglePopupResponse = (
+    res: Response,
+    targetOrigin: string,
+    payload: { type: 'dew-google-auth'; token: string; user: ReturnType<typeof sanitizeUser> } | { type: 'dew-google-auth-error'; error: string },
+    statusCode = 200
+  ) => {
+    const heading = payload.type === 'dew-google-auth' ? 'Sign-in complete' : 'Google Sign-In failed';
+    const message =
+      payload.type === 'dew-google-auth'
+        ? 'You can close this window and return to Desai Engineering Works.'
+        : payload.error;
+    res.status(statusCode).type('html').send(`<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${escapeHtmlText(heading)}</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 24px; text-align: center; }
+      .box { max-width: 420px; background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 28px; }
+      h1 { font-size: 20px; margin: 0 0 10px; }
+      p { font-size: 14px; color: #cbd5e1; line-height: 1.5; margin: 0 0 18px; }
+      button { background: #f59e0b; color: #0f172a; border: 0; border-radius: 999px; padding: 10px 22px; font-weight: 600; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h1>${escapeHtmlText(heading)}</h1>
+      <p>${escapeHtmlText(message)}</p>
+      <button type="button" onclick="window.close()">Close Window</button>
+    </div>
+    <script>
+      (function () {
+        var payload = ${safeJsonForInlineScript(payload)};
+        var targetOrigin = ${safeJsonForInlineScript(targetOrigin)};
+        try {
+          if (window.opener && !window.opener.closed) {
+            window.opener.postMessage(payload, targetOrigin);
+            if (payload.type === 'dew-google-auth') {
+              setTimeout(function () { window.close(); }, 150);
+            }
+          }
+        } catch (err) {}
+      })();
+    </script>
+  </body>
+</html>`);
+  };
+
+  app.get('/api/auth/providers', (req, res) => {
+    const google = getGoogleOAuthConfig(req);
     res.json({
-      googleConfigured: Boolean(process.env.GOOGLE_CLIENT_ID?.trim() && process.env.GOOGLE_CLIENT_SECRET?.trim()),
+      googleConfigured: google.configured,
+      googleRedirectUri: google.configured ? google.redirectUri : undefined,
       smtpConfigured: isSmtpConfigured(),
       adminEnvConfigured: isEnvAdminConfigured(),
       adminClaimed: isAdminClaimed(),
-      demoLoginEnabled: isDemoLoginEnabled(),
     });
   });
 
-  // One-click demo customer sign-in for previewing the Customer Dashboard (never grants admin role)
-  app.post('/api/auth/demo', (_req: Request, res: Response) => {
-    if (!isDemoLoginEnabled()) {
-      res.status(403).json({ error: 'Demo login is disabled in this environment.' });
+  app.get('/api/auth/google', (req: Request, res: Response) => {
+    const google = getGoogleOAuthConfig(req);
+    if (!google.configured) {
+      res.status(503).send('Google Sign-In is not configured on this server.');
       return;
     }
 
-    const demoEmail = 'demo@desaiengineering.example';
-    const store = readStore();
-    let user = store.users.find((u) => u.email.toLowerCase() === demoEmail);
-    if (!user) {
-      user = {
-        id: generateId('usr'),
-        name: 'Demo Customer',
-        company: 'Demo Precision Buyer',
-        email: demoEmail,
-        phone: '+91 9800000000',
-        role: 'customer',
-        passwordHash: hashPassword(crypto.randomBytes(24).toString('hex')),
-        createdAt: new Date().toISOString(),
-      };
-      store.users.push(user);
-      writeStore(store);
+    const reqHost = req.get('host');
+    let expectedOrigin = google.baseUrl;
+    try {
+      expectedOrigin = new URL(google.redirectUri).origin;
+      if (reqHost && new URL(expectedOrigin).host !== reqHost) {
+        sendGooglePopupResponse(
+          res,
+          expectedOrigin,
+          {
+            type: 'dew-google-auth-error',
+            error: `Host mismatch: open the site at ${expectedOrigin} (matching APP_URL) and click Continue with Google again.`,
+          },
+          400
+        );
+        return;
+      }
+    } catch {
+      // Proceed with configured baseUrl if URL parsing fails
     }
 
-    const token = createSessionToken(user);
-    res.json({ token, user: sanitizeUser(user) });
+    const state = crypto.randomBytes(24).toString('hex');
+    const cookieFlags = [
+      `dew_oauth_state=${encodeURIComponent(state)}`,
+      'HttpOnly',
+      'SameSite=Lax',
+      'Path=/api/auth/google/callback',
+      'Max-Age=600',
+    ];
+    if (google.isSecure) {
+      cookieFlags.push('Secure');
+    }
+    res.setHeader('Set-Cookie', cookieFlags.join('; '));
+
+    const authUrl = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+    authUrl.searchParams.set('client_id', google.clientId);
+    authUrl.searchParams.set('redirect_uri', google.redirectUri);
+    authUrl.searchParams.set('response_type', 'code');
+    authUrl.searchParams.set('scope', 'openid email profile');
+    authUrl.searchParams.set('state', state);
+    authUrl.searchParams.set('prompt', 'select_account');
+
+    res.redirect(302, authUrl.toString());
+  });
+
+  app.get('/api/auth/google/callback', async (req: Request, res: Response) => {
+    const google = getGoogleOAuthConfig(req);
+    const clearFlags = [
+      'dew_oauth_state=',
+      'HttpOnly',
+      'SameSite=Lax',
+      'Path=/api/auth/google/callback',
+      'Max-Age=0',
+    ];
+    if (google.isSecure) {
+      clearFlags.push('Secure');
+    }
+    res.setHeader('Set-Cookie', clearFlags.join('; '));
+
+    if (!google.configured) {
+      sendGooglePopupResponse(res, google.baseUrl, {
+        type: 'dew-google-auth-error',
+        error: 'Google Sign-In is not configured on this server.',
+      }, 503);
+      return;
+    }
+
+    const oauthError = cleanStr(req.query?.error, 100);
+    if (oauthError) {
+      sendGooglePopupResponse(res, google.baseUrl, {
+        type: 'dew-google-auth-error',
+        error:
+          oauthError === 'access_denied'
+            ? 'Google Sign-In was canceled.'
+            : `Google returned an error: ${oauthError}`,
+      }, 400);
+      return;
+    }
+
+    const code = typeof req.query?.code === 'string' ? req.query.code.trim() : '';
+    const state = typeof req.query?.state === 'string' ? req.query.state.trim() : '';
+    const expectedState = readCookieValue(req, 'dew_oauth_state') || '';
+
+    if (!code || !state || !expectedState || !safeEqualString(state, expectedState)) {
+      sendGooglePopupResponse(res, google.baseUrl, {
+        type: 'dew-google-auth-error',
+        error: 'Invalid or expired OAuth session. Make sure you opened the site using the same URL configured in APP_URL (e.g. http://localhost:3000) and try again.',
+      }, 400);
+      return;
+    }
+
+    try {
+      const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          code,
+          client_id: google.clientId,
+          client_secret: google.clientSecret,
+          redirect_uri: google.redirectUri,
+          grant_type: 'authorization_code',
+        }).toString(),
+      });
+
+      const tokenData = (await tokenRes.json().catch(() => ({}))) as {
+        access_token?: string;
+        error?: string;
+        error_description?: string;
+      };
+
+      if (!tokenRes.ok || !tokenData.access_token) {
+        sendGooglePopupResponse(res, google.baseUrl, {
+          type: 'dew-google-auth-error',
+          error:
+            tokenData.error_description ||
+            `Could not complete Google token exchange (${tokenData.error || tokenRes.status}). Verify redirect URI ${google.redirectUri} in Google Cloud Console.`,
+        }, 400);
+        return;
+      }
+
+      const profileRes = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+        headers: { Authorization: `Bearer ${tokenData.access_token}` },
+      });
+
+      const profile = (await profileRes.json().catch(() => ({}))) as {
+        email?: string;
+        email_verified?: boolean;
+        name?: string;
+        given_name?: string;
+      };
+
+      const email = cleanStr(profile.email, 160).toLowerCase();
+      if (!profileRes.ok || !email || !isValidEmail(email) || profile.email_verified !== true) {
+        sendGooglePopupResponse(res, google.baseUrl, {
+          type: 'dew-google-auth-error',
+          error: 'Google did not return a verified email address for this account.',
+        }, 400);
+        return;
+      }
+
+      const store = readStore();
+      const envAdminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+      const claimedEmail = store.adminCredential?.email.toLowerCase();
+      if ((envAdminEmail && email === envAdminEmail) || (claimedEmail && email === claimedEmail)) {
+        sendGooglePopupResponse(res, google.baseUrl, {
+          type: 'dew-google-auth-error',
+          error: 'This email is reserved for administration. Please sign in through the Admin Portal.',
+        }, 403);
+        return;
+      }
+
+      let user = store.users.find((u) => u.email.toLowerCase() === email);
+      if (!user) {
+        const displayName = cleanStr(profile.name || profile.given_name || email.split('@')[0], 100) || 'Customer';
+        user = {
+          id: generateId('usr'),
+          name: displayName,
+          company: 'Independent Buyer',
+          email,
+          phone: '',
+          role: 'customer',
+          passwordHash: hashPassword(crypto.randomBytes(24).toString('hex')),
+          createdAt: new Date().toISOString(),
+        };
+        store.users.push(user);
+        writeStore(store);
+      }
+
+      const sessionToken = createSessionToken(user);
+      sendGooglePopupResponse(res, google.baseUrl, {
+        type: 'dew-google-auth',
+        token: sessionToken,
+        user: sanitizeUser(user),
+      });
+    } catch (err) {
+      console.error('Google OAuth callback error:', err);
+      sendGooglePopupResponse(res, google.baseUrl, {
+        type: 'dew-google-auth-error',
+        error: 'Unable to reach Google sign-in services. Please try again.',
+      }, 500);
+    }
   });
 
   // One-time first-run admin setup when ADMIN_EMAIL/ADMIN_PASSWORD env vars are not configured
@@ -1886,7 +2135,9 @@ STRICT RULES:
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Desai Engineering Works server listening on http://0.0.0.0:${PORT}`);
+    console.log(`Desai Engineering Works server listening on http://localhost:${PORT}`);
+    console.log(`  ➜  Local:   http://localhost:${PORT}/`);
+    console.log(`  ➜  IPv4:    http://127.0.0.1:${PORT}/`);
   });
 }
 
