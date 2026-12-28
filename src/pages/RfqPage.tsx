@@ -35,6 +35,11 @@ export default function RfqPage({ onNavigate, initialComponent = '', onCustomerL
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [clientRequestId, setClientRequestId] = useState<string>(() =>
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `req-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+  );
   const [created, setCreated] = useState<{
     rfq: RfqItem;
     customerEmailStatus: string;
@@ -93,6 +98,7 @@ export default function RfqPage({ onNavigate, initialComponent = '', onCustomerL
         body: JSON.stringify({
           ...form,
           cadFileId: uploadedFile?.id || null,
+          clientRequestId,
         }),
       });
       setCreated({
@@ -100,6 +106,11 @@ export default function RfqPage({ onNavigate, initialComponent = '', onCustomerL
         customerEmailStatus: res.notifications.customerEmailStatus,
         adminEmailStatus: res.notifications.adminEmailStatus,
       });
+      setClientRequestId(
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `req-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+      );
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : 'Failed to submit RFQ.');
     } finally {

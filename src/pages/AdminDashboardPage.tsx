@@ -1087,6 +1087,65 @@ export default function AdminDashboardPage({ onNavigate }: { onNavigate: (page: 
                               Drawing
                             </button>
                           )}
+                          {r.ownerNotificationStatus && (
+                            <span
+                              title={r.ownerNotificationError || 'Owner email delivery status'}
+                              className={`inline-flex items-center px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider border ${
+                                r.ownerNotificationStatus === 'sent'
+                                  ? 'border-emerald-500/50 text-emerald-300 bg-emerald-950/40'
+                                  : r.ownerNotificationStatus === 'failed'
+                                    ? 'border-rose-500/50 text-rose-300 bg-rose-950/40'
+                                    : r.ownerNotificationStatus === 'retry'
+                                      ? 'border-blue-500/50 text-blue-300 bg-blue-950/40'
+                                      : 'border-amber-500/50 text-amber-300 bg-amber-950/40'
+                              }`}
+                            >
+                              {r.ownerNotificationStatus === 'sent'
+                                ? 'Email Sent'
+                                : r.ownerNotificationStatus === 'failed'
+                                  ? 'Email Failed'
+                                  : r.ownerNotificationStatus === 'retry'
+                                    ? 'Retrying Email'
+                                    : r.ownerNotificationStatus === 'pending'
+                                      ? 'Email Pending'
+                                      : 'SMTP Not Configured'}
+                            </span>
+                          )}
+                          {r.ownerNotificationStatus && r.ownerNotificationStatus !== 'sent' && (
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                try {
+                                  const res = await apiRequest<{
+                                    rfq: RfqItem;
+                                    skippedDuplicate?: boolean;
+                                    notification: { status: string; detail: string };
+                                  }>(`/api/admin/rfqs/${r.id}/retry-notification`, {
+                                    method: 'POST',
+                                  });
+                                  await loadAdmin();
+                                  notify(
+                                    res.skippedDuplicate
+                                      ? `Owner email was already sent for ${r.referenceCode}.`
+                                      : res.notification.status === 'sent'
+                                        ? `Owner email sent for ${r.referenceCode}.`
+                                        : `Owner email ${res.notification.status}: ${res.notification.detail}`,
+                                    res.notification.status === 'sent' ? 'ok' : 'err'
+                                  );
+                                } catch (err) {
+                                  notify(
+                                    err instanceof Error ? err.message : 'Retry failed.',
+                                    'err'
+                                  );
+                                }
+                              }}
+                              title={r.ownerNotificationError || 'Retry sending owner email notification'}
+                              className="inline-flex items-center gap-1.5 border border-amber-500/60 hover:border-amber-400 text-xs text-amber-300 px-3 py-1.5 cursor-pointer"
+                            >
+                              <Mail className="w-3.5 h-3.5" />
+                              Retry Owner Email
+                            </button>
+                          )}
                           <button
                             type="button"
                             onClick={() => {

@@ -11,6 +11,7 @@ import {
   UPLOADS_DIR,
   ensureDataDirs,
   generateId,
+  initStore,
   readStore,
   writeStore,
   type ProductRecord,
@@ -25,6 +26,7 @@ import {
 } from './server/store.js';
 import {
   createSessionToken,
+  createSignedCadDownloadToken,
   findUserByEmail,
   hashPassword,
   hashResetCode,
@@ -38,13 +40,18 @@ import {
   safeEqualString,
   sanitizeUser,
   verifyPassword,
+  verifySignedCadDownloadToken,
   type AuthenticatedRequest,
 } from './server/auth.js';
 import {
+  buildOwnerRfqEmail,
   dispatchEmailNotification,
   getAdminNotificationRecipient,
+  getMissingSmtpVars,
   isSmtpConfigured,
+  verifySmtpConnection,
 } from './server/email.js';
+import { flushDbWrites, getMysqlStatus, recordActivityLog } from './server/db.js';
 import { streamCompanyBrochurePdf } from './server/brochure.js';
 import { streamQuotationPdf } from './server/quotationPdf.js';
 
@@ -113,6 +120,8 @@ function resolveSafeUploadPath(storedName: string): string | null {
 }
 
 async function startServer() {
+  await initStore();
+
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
@@ -865,7 +874,7 @@ async function startServer() {
     });
   });
 
-  app.get('/api/uploads/cad/:id', requireAuth, (req: AuthenticatedRequest, res: Response) => {
+  app.get('/api/uploads/cad/:id', (req: AuthenticatedRequest, res: Response) => {
     const fileId = cleanStr(req.params.id, 60);
     const store = readStore();
     const record = store.cadFiles.find((f) => f.id === fileId);
@@ -874,27 +883,78 @@ async function startServer() {
       return;
     }
 
-    const user = req.user!;
-    const isOwner =
-      (record.uploadedByUserId && record.uploadedByUserId === user.userId) ||
-      record.uploadedByEmail.toLowerCase() === user.email.toLowerCase();
+    const hasValidSignedToken = verifySignedCadDownloadToken(fileId, req.query?.exp, req.query?.sig);
+    const respondWithFile = () => {
+      const targetPath = resolveSafeUploadPath(record.storedName);
+      if (!targetPath || !fs.existsSync(targetPath)) {
+        res.status(404).json({ error: 'Stored drawing file is missing.' });
+        return;
+      }
 
-    if (user.role !== 'admin' && !isOwner) {
-      res.status(403).json({ error: 'Access denied to this drawing.' });
+      const safeDownloadName = path.basename(record.originalName).replace(/["\r\n]/g, '_');
+      res.setHeader('Content-Disposition', `attachment; filename="${safeDownloadName}"`);
+      res.setHeader('Content-Type', 'application/octet-stream');
+      res.sendFile(targetPath);
+    };
+
+    if (hasValidSignedToken) {
+      respondWithFile();
       return;
     }
 
-    const targetPath = resolveSafeUploadPath(record.storedName);
-    if (!targetPath || !fs.existsSync(targetPath)) {
-      res.status(404).json({ error: 'Stored drawing file is missing.' });
-      return;
-    }
+    requireAuth(req, res, () => {
+      const user = req.user!;
+      const isOwner =
+        (record.uploadedByUserId && record.uploadedByUserId === user.userId) ||
+        record.uploadedByEmail.toLowerCase() === user.email.toLowerCase();
 
-    const safeDownloadName = path.basename(record.originalName).replace(/["\r\n]/g, '_');
-    res.setHeader('Content-Disposition', `attachment; filename="${safeDownloadName}"`);
-    res.setHeader('Content-Type', 'application/octet-stream');
-    res.sendFile(targetPath);
+      if (user.role !== 'admin' && !isOwner) {
+        res.status(403).json({ error: 'Access denied to this drawing.' });
+        return;
+      }
+      respondWithFile();
+    });
   });
+
+  const resolveRequestBaseUrl = (req: Request) => {
+    const configuredAppUrl = process.env.APP_URL?.trim().replace(/\/+$/, '') || '';
+    if (configuredAppUrl) return configuredAppUrl;
+    const proto = req.headers['x-forwarded-proto']?.toString().split(',')[0]?.trim() || req.protocol || 'http';
+    const host = req.get('host') || `localhost:${PORT}`;
+    return `${proto}://${host}`;
+  };
+
+  const sendOwnerRfqNotification = async (req: Request, rfq: RfqRecord, force = false) => {
+    const baseUrl = resolveRequestBaseUrl(req);
+    let attachmentUrl: string | null = null;
+    if (rfq.cadFileId) {
+      const { exp, sig } = createSignedCadDownloadToken(rfq.cadFileId);
+      attachmentUrl = `${baseUrl}/api/uploads/cad/${encodeURIComponent(rfq.cadFileId)}?exp=${exp}&sig=${encodeURIComponent(sig)}`;
+    }
+    const emailContent = buildOwnerRfqEmail({ rfq, appUrl: baseUrl, attachmentUrl });
+    const adminMail = await dispatchEmailNotification({
+      recipient: getAdminNotificationRecipient(),
+      subject: emailContent.subject,
+      text: emailContent.text,
+      html: emailContent.html,
+      category: 'rfq_admin',
+      rfqId: rfq.id,
+      dedupeKey: `rfq_admin:${rfq.id}`,
+      force,
+    });
+
+    const latestStore = readStore();
+    const targetRfq = latestStore.rfqs.find((r) => r.id === rfq.id);
+    if (targetRfq) {
+      targetRfq.ownerNotificationStatus = adminMail.status;
+      targetRfq.ownerNotificationSentAt = adminMail.status === 'sent' ? adminMail.lastAttemptAt : targetRfq.ownerNotificationSentAt;
+      targetRfq.ownerNotificationError = adminMail.status === 'sent' ? undefined : adminMail.detail;
+      writeStore(latestStore);
+      Object.assign(rfq, targetRfq);
+    }
+
+    return adminMail;
+  };
 
   // ---------- RFQ Submission (Login Required) ----------
   app.post('/api/rfqs', requireAuth, async (req: AuthenticatedRequest, res: Response) => {
@@ -909,6 +969,7 @@ async function startServer() {
     const deliveryDate = cleanStr(req.body?.deliveryDate, 40);
     const notes = cleanStr(req.body?.notes, 2000);
     const cadFileId = cleanStr(req.body?.cadFileId, 60) || null;
+    const clientRequestId = cleanStr(req.body?.clientRequestId, 80) || undefined;
 
     if (!contactName || !isValidEmail(email) || !componentName) {
       res.status(400).json({ error: 'Contact name, valid email, and component name are required.' });
@@ -916,6 +977,24 @@ async function startServer() {
     }
 
     const store = readStore();
+
+    // Idempotency guard: prevent duplicate RFQs & duplicate owner emails on retry
+    if (clientRequestId) {
+      const duplicate = store.rfqs.find(
+        (r) => r.clientRequestId === clientRequestId && r.userId === req.user?.userId
+      );
+      if (duplicate) {
+        res.status(200).json({
+          rfq: duplicate,
+          duplicate: true,
+          notifications: {
+            adminEmailStatus: duplicate.ownerNotificationStatus || 'queued_smtp_unconfigured',
+          },
+        });
+        return;
+      }
+    }
+
     let cadOriginalName: string | null = null;
     if (cadFileId) {
       const cad = store.cadFiles.find((f) => f.id === cadFileId);
@@ -951,6 +1030,7 @@ async function startServer() {
       cadFileId: cadOriginalName ? cadFileId : null,
       cadOriginalName,
       status: 'received',
+      clientRequestId,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
@@ -962,27 +1042,84 @@ async function startServer() {
 
     store.rfqs.unshift(rfq);
     writeStore(store);
+    await flushDbWrites();
+    void recordActivityLog({
+      id: generateId('act'),
+      actorUserId: req.user?.userId || null,
+      actorEmail: req.user?.email || email,
+      actorRole: req.user?.role || 'customer',
+      action: 'rfq_submitted',
+      entityType: 'rfq',
+      entityId: rfq.id,
+      detail: `Submitted ${rfq.referenceCode} for ${rfq.componentName}`,
+    });
 
     const customerMail = await dispatchEmailNotification({
       recipient: email,
       subject: `RFQ Received: ${rfq.referenceCode} — Desai Engineering Works`,
       text: `Dear ${contactName},\n\nThank you for submitting your quotation request (${rfq.referenceCode}) for ${componentName}.\nMaterial: ${rfq.material}\nProcess: ${rfq.processType}\nQuantity: ${rfq.quantity}\n\nOur engineering team in MIDC Bhosari, Pune will review your details and follow up.\n\nRegards,\nDesai Engineering Works\n+91 9422028029`,
       category: 'rfq_customer',
+      rfqId: rfq.id,
+      dedupeKey: `rfq_customer:${rfq.id}`,
     });
 
-    const adminMail = await dispatchEmailNotification({
-      recipient: getAdminNotificationRecipient(),
-      subject: `New RFQ ${rfq.referenceCode}: ${componentName} (${rfq.company})`,
-      text: `New RFQ received.\nReference: ${rfq.referenceCode}\nContact: ${contactName} (${company})\nEmail: ${email}\nPhone: ${phone}\nComponent: ${componentName}\nMaterial: ${rfq.material}\nProcess: ${rfq.processType}\nQuantity: ${rfq.quantity}\nCAD Attachment: ${cadOriginalName || 'None'}\nNotes: ${notes}`,
-      category: 'rfq_admin',
-    });
+    const adminMail = await sendOwnerRfqNotification(req, rfq, false);
 
     res.status(201).json({
       rfq,
       notifications: {
         customerEmailStatus: customerMail.status,
         adminEmailStatus: adminMail.status,
+        adminEmailError: adminMail.status === 'sent' ? undefined : adminMail.detail,
       },
+    });
+  });
+
+  // Retry failed/queued owner RFQ email notification (Admin only, prevents duplicate sends)
+  app.post('/api/admin/rfqs/:id/retry-notification', requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
+    const id = cleanStr(req.params.id, 60);
+    const store = readStore();
+    const rfq = store.rfqs.find((r) => r.id === id);
+    if (!rfq) {
+      res.status(404).json({ error: 'RFQ not found.' });
+      return;
+    }
+
+    if (rfq.ownerNotificationStatus === 'sent') {
+      res.json({
+        rfq,
+        skippedDuplicate: true,
+        notification: {
+          status: 'sent',
+          detail: 'Owner email was already delivered for this RFQ; duplicate send prevented.',
+        },
+      });
+      return;
+    }
+
+    // Mark as retry before attempting SMTP dispatch
+    rfq.ownerNotificationStatus = 'retry';
+    rfq.updatedAt = new Date().toISOString();
+    writeStore(store);
+
+    const notification = await sendOwnerRfqNotification(req, rfq, true);
+    res.json({ rfq, skippedDuplicate: false, notification });
+  });
+
+  // Admin MySQL database health check (never exposes credentials)
+  app.get('/api/admin/db/status', requireAdmin, async (_req: AuthenticatedRequest, res: Response) => {
+    const status = await getMysqlStatus();
+    res.json(status);
+  });
+
+  // Admin SMTP health check (never exposes credentials)
+  app.get('/api/admin/email/status', requireAdmin, async (_req: AuthenticatedRequest, res: Response) => {
+    const status = await verifySmtpConnection();
+    res.json({
+      ...status,
+      ownerEmail: getAdminNotificationRecipient(),
+      host: process.env.SMTP_HOST?.trim() || null,
+      port: Number(process.env.SMTP_PORT || 587),
     });
   });
 
@@ -2134,11 +2271,25 @@ STRICT RULES:
     app.use(vite.middlewares);
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`Desai Engineering Works server listening on http://localhost:${PORT}`);
     console.log(`  ➜  Local:   http://localhost:${PORT}/`);
     console.log(`  ➜  IPv4:    http://127.0.0.1:${PORT}/`);
+    const missingSmtp = getMissingSmtpVars();
+    if (missingSmtp.length > 0) {
+      console.warn(`[SMTP] Not configured — missing: ${missingSmtp.join(', ')}`);
+    } else {
+      void verifySmtpConnection();
+    }
   });
+
+  const shutdown = () => {
+    void flushDbWrites().finally(() => {
+      server.close(() => process.exit(0));
+    });
+  };
+  process.once('SIGINT', shutdown);
+  process.once('SIGTERM', shutdown);
 }
 
 startServer().catch((err) => {

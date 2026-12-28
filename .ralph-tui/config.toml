@@ -1,0 +1,8 @@
+﻿tracker = "json"
+agent = "antigravity"
+maxIterations = 1
+autoCommit = false
+
+[agentOptions]
+model = "gemini-helium-high"
+skipPermissions = false

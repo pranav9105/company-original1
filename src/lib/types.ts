@@ -129,6 +129,9 @@ export interface RfqItem {
   cadOriginalName: string | null;
   status: RfqStatus;
   adminResponse?: string;
+  ownerNotificationStatus?: 'pending' | 'sent' | 'failed' | 'retry' | 'queued_smtp_unconfigured';
+  ownerNotificationSentAt?: string;
+  ownerNotificationError?: string;
   createdAt: string;
   updatedAt: string;
 }

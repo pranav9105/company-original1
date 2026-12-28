@@ -1,0 +1,411 @@
+{
+  "users": [
+    {
+      "id": "usr-768888b8-bc0",
+      "name": "Pranav Desai",
+      "company": "Independent Buyer",
+      "email": "pranavd041@gmail.com",
+      "phone": "",
+      "role": "customer",
+      "passwordHash": "b5a2243a406c74913e7371e696d85be8:74b0331261523e34a170b538e734e6779af09e5b0467655c30de09b9cf377a2d1216076e59506667455892fd9f4730e629c29d08b99a2e03d1a2c5bf09208f99",
+      "createdAt": "2026-12-26T08:40:41.001Z"
+    },
+    {
+      "id": "usr-ee9b6d67-954",
+      "name": "Pranav Desai",
+      "company": "Independent Buyer",
+      "email": "desaipranav103@gmail.com",
+      "phone": "",
+      "role": "customer",
+      "passwordHash": "c4e96f91f26803686f302fbf33d6bdc5:e13193a78e5cc778f8ca33f8c4cb04cda3ac1e170eb2290500436c1eb4f6c797d38ac9e52e6a1eb05f646fbfc55ccc0126f9373b79aef957c9f0d016936e99a0",
+      "createdAt": "2026-12-26T15:34:05.071Z"
+    }
+  ],
+  "passwordResets": [],
+  "adminCredential": {
+    "email": "pranavd041@gmail.com",
+    "passwordHash": "fcd1eaff3d7343338fd5286c6286720e:38c3219ed05775c4314d8748bc0b66122bc12e2bb4c960b2823704033ebb9a7d7f83d1d6472777d3bad92d0fd45bd719f43dcab06c345f93abf3459956f3024e",
+    "claimedAt": "2026-12-26T15:32:49.957Z"
+  },
+  "products": [
+    {
+      "id": "prod-gear-drive",
+      "name": "Gear Drive",
+      "category": "Powertrain & Gears",
+      "materialSummary": "Per customer drawing / alloy & steel grades",
+      "process": "CNC Turning & Precision Machining",
+      "description": "Precision machined gear drive component manufactured to customer engineering drawings and tolerances.",
+      "modelKey": "gear_blank",
+      "imageKey": "parts_studio",
+      "published": true,
+      "technicalNote": "Exact dimensions, tolerances, and heat-treatment specs are confirmed against your drawing during RFQ review.",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "prod-gear-crank-shaft",
+      "name": "Gear Crank Shaft",
+      "category": "Powertrain & Gears",
+      "materialSummary": "Per customer drawing",
+      "process": "CNC Turning & Precision Machining",
+      "description": "Turned and machined gear crank shaft supplied for automotive and industrial assemblies.",
+      "modelKey": "crank_shaft",
+      "imageKey": "turning",
+      "published": true,
+      "technicalNote": "Detailed dimensional drawings and metallurgical specs are reviewed prior to quotation.",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "prod-drive-gear-blank",
+      "name": "Drive Gear Blank",
+      "category": "Powertrain & Gears",
+      "materialSummary": "Mild Steel / Forging blanks per drawing",
+      "process": "CNC Turning",
+      "description": "Precision turned drive gear blank prepared for downstream tooth cutting and finishing operations.",
+      "modelKey": "gear_blank",
+      "imageKey": "parts_studio",
+      "published": true,
+      "technicalNote": "Blank OD, bore, face runout, and stock allowances are matched to customer specifications.",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "prod-hub-sleeve",
+      "name": "Hub Sleeve",
+      "category": "Powertrain & Gears",
+      "materialSummary": "Per customer drawing",
+      "process": "CNC Turning & VMC Operations",
+      "description": "Machined hub sleeve component produced with concentric turned profiles for mechanical and automotive assemblies.",
+      "modelKey": "hub_sleeve",
+      "imageKey": "turning",
+      "published": true,
+      "technicalNote": "Material grade, hardness, and surface finish requirements confirmed on RFQ drawing submission.",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "prod-damper-piston",
+      "name": "Damper Assembly Piston",
+      "category": "Suspension & Damper",
+      "materialSummary": "Per customer drawing",
+      "process": "CNC Precision Turning",
+      "description": "Precision machined piston component supplied for damper and suspension sub-assemblies.",
+      "modelKey": "damper_piston",
+      "imageKey": "parts_studio",
+      "published": true,
+      "technicalNote": "Dimensional tolerances and bore/OD specifications are confirmed against customer CAD drawings.",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "prod-cylinder-damper",
+      "name": "Cylinder Damper Assembly",
+      "category": "Suspension & Damper",
+      "materialSummary": "Per customer drawing",
+      "process": "CNC Turning & Assembly Machining",
+      "description": "Machined cylinder damper assembly produced in accordance with customer manufacturing drawings.",
+      "modelKey": "damper_piston",
+      "imageKey": "turning",
+      "published": true,
+      "technicalNote": "Sub-component tolerances, sealing surfaces, and batch sizes confirmed during RFQ.",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "prod-shift-rail",
+      "name": "Shift Rail",
+      "category": "Powertrain & Gears",
+      "materialSummary": "Per customer drawing",
+      "process": "CNC Turning & VMC Machining",
+      "description": "Precision turned and milled shift rail component for automotive transmission linkages.",
+      "modelKey": "crank_shaft",
+      "imageKey": "vmc",
+      "published": true,
+      "technicalNote": "Slot geometry, notch profiles, and material grades manufactured strictly to submitted drawing.",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "prod-speedo-adapter",
+      "name": "Speedo Body Adapter",
+      "category": "Turned Assemblies",
+      "materialSummary": "Per customer drawing",
+      "process": "CNC Turning & VMC Drilling",
+      "description": "Precision machined speedo body adapter manufactured for instrumentation and automotive mounting interfaces.",
+      "modelKey": "hub_sleeve",
+      "imageKey": "bar_feeder",
+      "published": true,
+      "technicalNote": "Thread standards, mounting pitch, and coating requirements confirmed during quotation.",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "prod-ss-bushes",
+      "name": "Stainless Steel Bushes",
+      "category": "Bushes & Flanges",
+      "materialSummary": "Stainless Steel (SS)",
+      "process": "CNC Turning & Bar Feeder Machining",
+      "description": "Precision turned stainless steel bushes engineered for corrosion-resistant automotive and industrial fittings.",
+      "modelKey": "ss_bush",
+      "imageKey": "bar_feeder",
+      "published": true,
+      "technicalNote": "Exact SS grade (e.g., as requested in your drawing), wall thickness, and chamfer details confirmed at RFQ.",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "prod-flanges",
+      "name": "Precision Machined Flanges",
+      "category": "Bushes & Flanges",
+      "materialSummary": "Cast Iron, Mild Steel, Stainless Steel, GI",
+      "process": "CNC Turning & VMC Machining",
+      "description": "Machined flanges with turned faces and VMC-drilled bolt patterns for automotive and engineering applications.",
+      "modelKey": "flange",
+      "imageKey": "vmc",
+      "published": true,
+      "technicalNote": "Bolt circle diameter, bore sizing, and material specs provided upon engineering drawing review.",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "prod-traub-components",
+      "name": "Traub Machined Components",
+      "category": "Turned Assemblies",
+      "materialSummary": "Mild Steel, Copper, Stainless Steel",
+      "process": "Traub Automatic Turning",
+      "description": "High-consistency small turned parts produced on Traub setups for fastener, spacer, and fitting requirements.",
+      "modelKey": "ss_bush",
+      "imageKey": "bar_feeder",
+      "published": true,
+      "technicalNote": "Batch quantities and drawing tolerances reviewed prior to production commitment.",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "prod-bar-feeder",
+      "name": "CNC Bar Feeder Machined Components",
+      "category": "Turned Assemblies",
+      "materialSummary": "Mild Steel, Stainless Steel, Copper",
+      "process": "CNC Bar Feeder Turning",
+      "description": "Repeatable precision turned components produced via CNC bar feeder workflows for continuous production runs.",
+      "modelKey": "hub_sleeve",
+      "imageKey": "bar_feeder",
+      "published": true,
+      "technicalNote": "Raw bar diameter availability and part geometry validated during RFQ review.",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    }
+  ],
+  "machines": [
+    {
+      "id": "mac-cnc-turning",
+      "name": "CNC Turning Centers",
+      "category": "CNC Turning",
+      "axisType": "CNC Turning",
+      "capabilitySummary": "Precision turning, facing, boring, threading, and grooving for automotive and industrial parts.",
+      "materialsSupported": "Mild Steel, Stainless Steel, Cast Iron, Copper, GI",
+      "published": true,
+      "specificationNote": "Specific machine models, fleet count, chuck sizes, and spindle specs are kept unpublished until verified internally.",
+      "imageKey": "turning",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "mac-vmc-4axis",
+      "name": "4-Axis Vertical Machining Centers (VMC)",
+      "category": "VMC Machining",
+      "axisType": "4-Axis VMC",
+      "capabilitySummary": "Indexed multi-face milling, drilling, tapping, and precision contouring for complex job work.",
+      "materialsSupported": "Cast Iron, Copper, Mild Steel, Galvanized Iron",
+      "published": true,
+      "specificationNote": "Verified machine capacity, table travel, and tooling specs are available directly during RFQ review.",
+      "imageKey": "vmc",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "mac-vmc-standard",
+      "name": "Vertical Machining Centers (VMC)",
+      "category": "VMC Machining",
+      "axisType": "Standard VMC",
+      "capabilitySummary": "Job work milling, flange drilling, slotting, and component finishing for precision engineering.",
+      "materialsSupported": "Cast Iron, Copper, Mild Steel, Galvanized Iron",
+      "published": true,
+      "specificationNote": "Unverified machine counts and model numbers are intentionally unpublished.",
+      "imageKey": "vmc",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "mac-cnc-bar-feeder",
+      "name": "CNC Bar Feeder Turning Setup",
+      "category": "Bar & Automats",
+      "axisType": "CNC Bar-Fed Turning",
+      "capabilitySummary": "Continuous bar-fed production of sleeves, bushes, adapters, and cylindrical turned components.",
+      "materialsSupported": "Mild Steel, Stainless Steel, Copper",
+      "published": true,
+      "specificationNote": "Confirm supported bar diameter range directly with our engineering desk.",
+      "imageKey": "bar_feeder",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "mac-traub",
+      "name": "Traub Automatic Turning Machines",
+      "category": "Bar & Automats",
+      "axisType": "Automat Turning",
+      "capabilitySummary": "Dedicated turning of compact repetitive components, spacers, pins, and bushes.",
+      "materialsSupported": "Mild Steel, Copper, Stainless Steel",
+      "published": true,
+      "specificationNote": "Detailed tooling setup and batch capacity shared upon RFQ inquiry.",
+      "imageKey": "bar_feeder",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "mac-inspection",
+      "name": "Quality Inspection & Metrology Setup",
+      "category": "Inspection",
+      "axisType": "Dimensional Inspection",
+      "capabilitySummary": "In-process and final dimensional verification aligned with ISO 9001:2015 quality management practices.",
+      "materialsSupported": "All machined automotive & industrial components",
+      "published": true,
+      "specificationNote": "Individual gauge lists and calibration certificates are shared directly with customers upon request.",
+      "imageKey": "quality",
+      "createdAt": "2026-12-23T11:01:06.908Z",
+      "updatedAt": "2026-12-23T11:01:06.908Z"
+    }
+  ],
+  "cadFiles": [
+    {
+      "id": "cad-2afda034-3ec",
+      "originalName": "Screenshot 2026-12-02 074452.png",
+      "storedName": "dd7c278d-ed8b-49a6-9270-2bb638e2300c.png",
+      "mimeType": "image/png",
+      "sizeBytes": 127061,
+      "uploadedByUserId": "usr-ee9b6d67-954",
+      "uploadedByEmail": "desaipranav103@gmail.com",
+      "rfqId": "rfq-058b79c3-4ec",
+      "createdAt": "2026-12-26T15:35:21.341Z"
+    }
+  ],
+  "rfqs": [
+    {
+      "id": "rfq-058b79c3-4ec",
+      "referenceCode": "DEW-RFQ-2026-0001",
+      "userId": "usr-ee9b6d67-954",
+      "contactName": "Pranav Desai",
+      "company": "Independent Buyer",
+      "email": "desaipranav103@gmail.com",
+      "phone": "",
+      "componentName": "Hub Sleeve",
+      "material": "Mild Steel (MS)",
+      "processType": "CNC Turning Job Work",
+      "quantity": "1000",
+      "deliveryDate": "2026-12-31",
+      "notes": "fast",
+      "cadFileId": "cad-2afda034-3ec",
+      "cadOriginalName": "Screenshot 2026-12-02 074452.png",
+      "status": "received",
+      "createdAt": "2026-12-26T15:35:29.950Z",
+      "updatedAt": "2026-12-26T15:35:29.950Z"
+    }
+  ],
+  "quotations": [],
+  "orders": [],
+  "careers": [
+    {
+      "id": "job-cnc-operator",
+      "title": "CNC Turning Operator / Setter",
+      "department": "Production",
+      "location": "Bhosari MIDC, Pune",
+      "employmentType": "Full-Time",
+      "summary": "Support daily CNC turning setup, in-process dimensional checks, and component production at our Pune unit.",
+      "published": true,
+      "createdAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "job-vmc-operator",
+      "title": "VMC Machine Operator",
+      "department": "Production",
+      "location": "Bhosari MIDC, Pune",
+      "employmentType": "Full-Time",
+      "summary": "Operate vertical machining centers for job work across cast iron, mild steel, copper, and galvanized iron.",
+      "published": true,
+      "createdAt": "2026-12-23T11:01:06.908Z"
+    },
+    {
+      "id": "job-quality-inspector",
+      "title": "Quality Inspection Technician",
+      "department": "Quality Assurance",
+      "location": "Bhosari MIDC, Pune",
+      "employmentType": "Full-Time",
+      "summary": "Perform incoming, in-process, and final dimensional inspection in accordance with ISO 9001:2015 procedures.",
+      "published": true,
+      "createdAt": "2026-12-23T11:01:06.908Z"
+    }
+  ],
+  "applications": [],
+  "contactInquiries": [],
+  "emailNotifications": [
+    {
+      "id": "mail-2cad3edd-545",
+      "recipient": "desaipranav103@gmail.com",
+      "subject": "RFQ Received: DEW-RFQ-2026-0001 — Desai Engineering Works",
+      "category": "rfq_customer",
+      "status": "queued_smtp_unconfigured",
+      "detail": "SMTP environment variables are not configured; notification logged internally.",
+      "createdAt": "2026-12-26T15:35:29.956Z"
+    },
+    {
+      "id": "mail-9be26937-e3a",
+      "recipient": "desaiengg1@gmail.com",
+      "subject": "New Customer Review Pending Approval (5/5) — Independent Buyer",
+      "category": "review_admin",
+      "status": "queued_smtp_unconfigured",
+      "detail": "SMTP environment variables are not configured; notification logged internally.",
+      "createdAt": "2026-12-26T15:32:23.182Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-9483c486-afb",
+      "customerName": "Pranav Desai",
+      "companyName": "Independent Buyer",
+      "email": "pranavd041@gmail.com",
+      "serviceReceived": "4-Axis VMC Machining",
+      "rating": 5,
+      "qualityRating": 5,
+      "accuracyRating": 5,
+      "deliveryRating": 5,
+      "serviceRating": 5,
+      "message": "It was a great experience with Desai Engg , they just help us out to make our req fullfill",
+      "status": "approved",
+      "featured": false,
+      "createdAt": "2026-12-26T15:32:23.169Z",
+      "updatedAt": "2026-12-26T15:33:03.837Z",
+      "approvedAt": "2026-12-26T15:33:03.837Z"
+    }
+  ],
+  "siteContent": {
+    "heroHeadline": "Precision Automotive Components & CNC / VMC Machining",
+    "heroSubheadline": "ISO 9001:2015 certified manufacturing unit in MIDC Bhosari, Pune. Established in 1997, supplying precision turned parts, automotive components, and VMC job work to engineering drawings.",
+    "aboutSummary": "Established in 1997 in MIDC Bhosari, Pune, Desai Engineering Works is a sole proprietorship led by Mr. Rajesh Desai. We operate as a manufacturer, supplier, and exporter of CNC precision turned components, automotive assemblies, and VMC machine job works.",
+    "qualityStatement": "Desai Engineering Works operates under an ISO 9001:2015 certified quality management system. Every batch is manufactured against approved customer drawings, with inspection protocols and documentation tailored to order requirements.",
+    "careersNote": "We welcome experienced machinists, setters, and quality inspectors in Pune who take pride in accurate workmanship and disciplined shop-floor practice.",
+    "contactNote": "Reach our Bhosari MIDC plant directly for drawing reviews, job work enquiries, and sample development discussions.",
+    "certificationBanner": {
+      "published": false,
+      "authorizedByBody": false,
+      "bodyName": "TÜV NORD",
+      "label": "ISO CERTIFIED",
+      "standard": "ISO 9001:2015",
+      "certificateNumber": "",
+      "validUntil": "",
+      "verifyUrl": ""
+    },
+    "updatedAt": "2026-12-23T11:01:06.908Z"
+  },
+  "brochureDownloads": 4
+}

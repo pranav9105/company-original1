@@ -1,6 +1,14 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
+import {
+  initMysql,
+  isMysqlEmpty,
+  isDbConnected,
+  loadStoreFromMysql,
+  queueMysqlSync,
+  flushDbWrites,
+} from './db.js';
 
 export type UserRole = 'customer' | 'admin';
 
@@ -84,6 +92,10 @@ export interface RfqRecord {
   cadOriginalName: string | null;
   status: RfqStatus;
   adminResponse?: string;
+  clientRequestId?: string;
+  ownerNotificationStatus?: EmailNotificationRecord['status'];
+  ownerNotificationSentAt?: string;
+  ownerNotificationError?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -157,8 +169,12 @@ export interface EmailNotificationRecord {
     | 'career_application'
     | 'review_admin'
     | 'password_reset';
-  status: 'sent' | 'queued_smtp_unconfigured' | 'failed';
+  status: 'pending' | 'sent' | 'failed' | 'retry' | 'queued_smtp_unconfigured';
   detail: string;
+  rfqId?: string;
+  dedupeKey?: string;
+  attempts?: number;
+  lastAttemptAt?: string;
   read?: boolean;
   createdAt: string;
 }
@@ -598,19 +614,39 @@ function createInitialStore(): StoreSchema {
 
 let cachedStore: StoreSchema | null = null;
 
-export function readStore(): StoreSchema {
-  if (cachedStore) return cachedStore;
+export async function initStore(): Promise<{ mysqlConnected: boolean; error: string | null }> {
+  const localData = readStoreFromFile();
+  const mysqlResult = await initMysql();
+  if (mysqlResult.connected) {
+    const empty = await isMysqlEmpty();
+    if (empty) {
+      cachedStore = localData;
+      queueMysqlSync(localData);
+      await flushDbWrites();
+      console.log('[MySQL] Migrated existing local data into desai_engineering database.');
+    } else {
+      cachedStore = await loadStoreFromMysql(createInitialStore());
+      console.log('[MySQL] Hydrated application state from MySQL.');
+    }
+  } else {
+    cachedStore = localData;
+    console.warn('[MySQL] Falling back to local store.json until DB_PASSWORD/MySQL connection is configured.');
+  }
+  return { mysqlConnected: mysqlResult.connected, error: mysqlResult.error };
+}
+
+function readStoreFromFile(): StoreSchema {
   ensureDataDirs();
   if (!fs.existsSync(STORE_PATH)) {
     const initial = createInitialStore();
-    writeStore(initial);
+    writeStoreFile(initial);
     return initial;
   }
   try {
     const raw = fs.readFileSync(STORE_PATH, 'utf8');
     const parsed = JSON.parse(raw) as StoreSchema;
     const initial = createInitialStore();
-    cachedStore = {
+    return {
       ...initial,
       ...parsed,
       passwordResets: Array.isArray(parsed.passwordResets) ? parsed.passwordResets : [],
@@ -625,20 +661,34 @@ export function readStore(): StoreSchema {
         },
       },
     };
-    return cachedStore;
   } catch {
     const fallback = createInitialStore();
-    writeStore(fallback);
+    writeStoreFile(fallback);
     return fallback;
   }
+}
+
+function writeStoreFile(next: StoreSchema): void {
+  ensureDataDirs();
+  const tmpPath = `${STORE_PATH}.${crypto.randomBytes(6).toString('hex')}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(next, null, 2), { encoding: 'utf8', mode: 0o600 });
+  fs.renameSync(tmpPath, STORE_PATH);
+}
+
+export function readStore(): StoreSchema {
+  if (cachedStore) return cachedStore;
+  cachedStore = readStoreFromFile();
+  return cachedStore;
 }
 
 export function writeStore(next: StoreSchema): void {
   ensureDataDirs();
   cachedStore = next;
-  const tmpPath = `${STORE_PATH}.${crypto.randomBytes(6).toString('hex')}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(next, null, 2), { encoding: 'utf8', mode: 0o600 });
-  fs.renameSync(tmpPath, STORE_PATH);
+  if (isDbConnected()) {
+    queueMysqlSync(next);
+  } else {
+    writeStoreFile(next);
+  }
 }
 
 export function generateId(prefix: string): string {

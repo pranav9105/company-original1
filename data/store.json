@@ -1,5 +1,32 @@
 {
-  "users": [],
+  "users": [
+    {
+      "id": "usr-768888b8-bc0",
+      "name": "Pranav Desai",
+      "company": "Independent Buyer",
+      "email": "pranavd041@gmail.com",
+      "phone": "",
+      "role": "customer",
+      "passwordHash": "b5a2243a406c74913e7371e696d85be8:74b0331261523e34a170b538e734e6779af09e5b0467655c30de09b9cf377a2d1216076e59506667455892fd9f4730e629c29d08b99a2e03d1a2c5bf09208f99",
+      "createdAt": "2026-12-26T08:40:41.001Z"
+    },
+    {
+      "id": "usr-ee9b6d67-954",
+      "name": "Pranav Desai",
+      "company": "Independent Buyer",
+      "email": "desaipranav103@gmail.com",
+      "phone": "",
+      "role": "customer",
+      "passwordHash": "c4e96f91f26803686f302fbf33d6bdc5:e13193a78e5cc778f8ca33f8c4cb04cda3ac1e170eb2290500436c1eb4f6c797d38ac9e52e6a1eb05f646fbfc55ccc0126f9373b79aef957c9f0d016936e99a0",
+      "createdAt": "2026-12-26T15:34:05.071Z"
+    }
+  ],
+  "passwordResets": [],
+  "adminCredential": {
+    "email": "pranavd041@gmail.com",
+    "passwordHash": "fcd1eaff3d7343338fd5286c6286720e:38c3219ed05775c4314d8748bc0b66122bc12e2bb4c960b2823704033ebb9a7d7f83d1d6472777d3bad92d0fd45bd719f43dcab06c345f93abf3459956f3024e",
+    "claimedAt": "2026-12-26T15:32:49.957Z"
+  },
   "products": [
     {
       "id": "prod-gear-drive",
@@ -250,8 +277,74 @@
       "updatedAt": "2026-12-23T11:01:06.908Z"
     }
   ],
-  "cadFiles": [],
-  "rfqs": [],
+  "cadFiles": [
+    {
+      "id": "cad-2afda034-3ec",
+      "originalName": "Screenshot 2026-12-02 074452.png",
+      "storedName": "dd7c278d-ed8b-49a6-9270-2bb638e2300c.png",
+      "mimeType": "image/png",
+      "sizeBytes": 127061,
+      "uploadedByUserId": "usr-ee9b6d67-954",
+      "uploadedByEmail": "desaipranav103@gmail.com",
+      "rfqId": "rfq-058b79c3-4ec",
+      "createdAt": "2026-12-26T15:35:21.341Z"
+    },
+    {
+      "id": "cad-401346c1-9a7",
+      "originalName": "Screenshot 2026-12-28 175647.png",
+      "storedName": "911ef516-e6a6-4ca4-9a38-46752d30c74c.png",
+      "mimeType": "image/png",
+      "sizeBytes": 468609,
+      "uploadedByUserId": "usr-ee9b6d67-954",
+      "uploadedByEmail": "desaipranav103@gmail.com",
+      "rfqId": "rfq-17e09e5e-785",
+      "createdAt": "2026-12-28T12:38:20.503Z"
+    }
+  ],
+  "rfqs": [
+    {
+      "id": "rfq-17e09e5e-785",
+      "referenceCode": "DEW-RFQ-2026-0002",
+      "userId": "usr-ee9b6d67-954",
+      "contactName": "Pranav Desai",
+      "company": "Independent Buyer",
+      "email": "desaipranav103@gmail.com",
+      "phone": "",
+      "componentName": "Flange",
+      "material": "Mild Steel (MS)",
+      "processType": "CNC Turning Job Work",
+      "quantity": "2300",
+      "deliveryDate": "2027-01-15",
+      "notes": "Make it as per req",
+      "cadFileId": "cad-401346c1-9a7",
+      "cadOriginalName": "Screenshot 2026-12-28 175647.png",
+      "status": "rejected",
+      "createdAt": "2026-12-28T12:38:34.061Z",
+      "updatedAt": "2026-12-28T17:06:06.300Z",
+      "ownerNotificationStatus": "sent",
+      "ownerNotificationSentAt": "2026-12-28T16:46:27.236Z"
+    },
+    {
+      "id": "rfq-058b79c3-4ec",
+      "referenceCode": "DEW-RFQ-2026-0001",
+      "userId": "usr-ee9b6d67-954",
+      "contactName": "Pranav Desai",
+      "company": "Independent Buyer",
+      "email": "desaipranav103@gmail.com",
+      "phone": "",
+      "componentName": "Hub Sleeve",
+      "material": "Mild Steel (MS)",
+      "processType": "CNC Turning Job Work",
+      "quantity": "1000",
+      "deliveryDate": "2026-12-31",
+      "notes": "fast",
+      "cadFileId": "cad-2afda034-3ec",
+      "cadOriginalName": "Screenshot 2026-12-02 074452.png",
+      "status": "received",
+      "createdAt": "2026-12-26T15:35:29.950Z",
+      "updatedAt": "2026-12-26T15:35:29.950Z"
+    }
+  ],
   "quotations": [],
   "orders": [],
   "careers": [
@@ -288,8 +381,148 @@
   ],
   "applications": [],
   "contactInquiries": [],
-  "emailNotifications": [],
-  "reviews": [],
+  "emailNotifications": [
+    {
+      "id": "mail-8ea6b37d-a9c",
+      "recipient": "desaipranav103@gmail.com",
+      "subject": "RFQ DEW-RFQ-2026-0002 Update — Status: rejected",
+      "category": "quotation_update",
+      "status": "sent",
+      "detail": "Email delivered via SMTP server.",
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T17:06:06.306Z",
+      "createdAt": "2026-12-28T17:06:06.306Z"
+    },
+    {
+      "id": "mail-514a859b-233",
+      "recipient": "desaipranav103@gmail.com",
+      "subject": "RFQ DEW-RFQ-2026-0002 Update — Status: under review",
+      "category": "quotation_update",
+      "status": "sent",
+      "detail": "Email delivered via SMTP server.",
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T17:05:56.782Z",
+      "createdAt": "2026-12-28T17:05:56.782Z"
+    },
+    {
+      "id": "mail-8f4ec1bb-7de",
+      "recipient": "desaipranav103@gmail.com",
+      "subject": "RFQ DEW-RFQ-2026-0002 Update — Status: rejected",
+      "category": "quotation_update",
+      "status": "sent",
+      "detail": "Email delivered via SMTP server.",
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T17:05:52.617Z",
+      "createdAt": "2026-12-28T17:05:52.617Z"
+    },
+    {
+      "id": "mail-db4554b3-a55",
+      "recipient": "pranavd041@gmail.com",
+      "subject": "New RFQ Received – Desai Engineering Works | RFQ #DEW-RFQ-2026-0002",
+      "category": "rfq_admin",
+      "status": "sent",
+      "detail": "Email delivered via SMTP server.",
+      "rfqId": "rfq-17e09e5e-785",
+      "dedupeKey": "rfq_admin:rfq-17e09e5e-785",
+      "attempts": 5,
+      "lastAttemptAt": "2026-12-28T16:46:27.236Z",
+      "createdAt": "2026-12-28T16:46:27.236Z"
+    },
+    {
+      "id": "mail-04e57d52-9a0",
+      "recipient": "pranavd041@gmail.com",
+      "subject": "New RFQ Received – Desai Engineering Works | RFQ #DEW-RFQ-2026-0002",
+      "category": "rfq_admin",
+      "status": "queued_smtp_unconfigured",
+      "detail": "SMTP not configured (missing: SMTP_PASS); notification saved internally.",
+      "rfqId": "rfq-17e09e5e-785",
+      "dedupeKey": "rfq_admin:rfq-17e09e5e-785",
+      "attempts": 4,
+      "lastAttemptAt": "2026-12-28T12:43:44.158Z",
+      "createdAt": "2026-12-28T12:43:44.158Z"
+    },
+    {
+      "id": "mail-cb01a839-86c",
+      "recipient": "pranavd041@gmail.com",
+      "subject": "New RFQ Received – Desai Engineering Works | RFQ #DEW-RFQ-2026-0002",
+      "category": "rfq_admin",
+      "status": "queued_smtp_unconfigured",
+      "detail": "SMTP environment variables are not configured; notification logged internally.",
+      "rfqId": "rfq-17e09e5e-785",
+      "dedupeKey": "rfq_admin:rfq-17e09e5e-785",
+      "attempts": 3,
+      "lastAttemptAt": "2026-12-28T12:39:51.574Z",
+      "createdAt": "2026-12-28T12:39:51.574Z"
+    },
+    {
+      "id": "mail-a3cfcba4-dda",
+      "recipient": "pranavd041@gmail.com",
+      "subject": "New RFQ Received – Desai Engineering Works | RFQ #DEW-RFQ-2026-0002",
+      "category": "rfq_admin",
+      "status": "queued_smtp_unconfigured",
+      "detail": "SMTP environment variables are not configured; notification logged internally.",
+      "rfqId": "rfq-17e09e5e-785",
+      "dedupeKey": "rfq_admin:rfq-17e09e5e-785",
+      "attempts": 2,
+      "lastAttemptAt": "2026-12-28T12:39:45.184Z",
+      "createdAt": "2026-12-28T12:39:45.184Z"
+    },
+    {
+      "id": "mail-ceab545e-785",
+      "recipient": "pranavd041@gmail.com",
+      "subject": "New RFQ Received – Desai Engineering Works | RFQ #DEW-RFQ-2026-0002",
+      "category": "rfq_admin",
+      "status": "queued_smtp_unconfigured",
+      "detail": "SMTP environment variables are not configured; notification logged internally.",
+      "rfqId": "rfq-17e09e5e-785",
+      "dedupeKey": "rfq_admin:rfq-17e09e5e-785",
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T12:38:34.116Z",
+      "createdAt": "2026-12-28T12:38:34.116Z"
+    },
+    {
+      "id": "mail-1c7021ec-b34",
+      "recipient": "desaipranav103@gmail.com",
+      "subject": "RFQ Received: DEW-RFQ-2026-0002 — Desai Engineering Works",
+      "category": "rfq_customer",
+      "status": "queued_smtp_unconfigured",
+      "detail": "SMTP environment variables are not configured; notification logged internally.",
+      "rfqId": "rfq-17e09e5e-785",
+      "dedupeKey": "rfq_customer:rfq-17e09e5e-785",
+      "attempts": 1,
+      "lastAttemptAt": "2026-12-28T12:38:34.066Z",
+      "createdAt": "2026-12-28T12:38:34.066Z"
+    },
+    {
+      "id": "mail-9be26937-e3a",
+      "recipient": "desaiengg1@gmail.com",
+      "subject": "New Customer Review Pending Approval (5/5) — Independent Buyer",
+      "category": "review_admin",
+      "status": "queued_smtp_unconfigured",
+      "detail": "SMTP environment variables are not configured; notification logged internally.",
+      "createdAt": "2026-12-26T15:32:23.182Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-9483c486-afb",
+      "customerName": "Pranav Desai",
+      "companyName": "Independent Buyer",
+      "email": "pranavd041@gmail.com",
+      "serviceReceived": "4-Axis VMC Machining",
+      "rating": 5,
+      "qualityRating": 5,
+      "accuracyRating": 5,
+      "deliveryRating": 5,
+      "serviceRating": 5,
+      "message": "It was a great experience with Desai Engg , they just help us out to make our req fullfill",
+      "status": "approved",
+      "featured": false,
+      "createdAt": "2026-12-26T15:32:23.169Z",
+      "updatedAt": "2026-12-26T15:33:03.837Z",
+      "approvedAt": "2026-12-26T15:33:03.837Z"
+    }
+  ],
   "siteContent": {
     "heroHeadline": "Precision Automotive Components & CNC / VMC Machining",
     "heroSubheadline": "ISO 9001:2015 certified manufacturing unit in MIDC Bhosari, Pune. Established in 1997, supplying precision turned parts, automotive components, and VMC job work to engineering drawings.",

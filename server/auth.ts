@@ -4,8 +4,28 @@ import { readStore, type UserRecord, type UserRole } from './store.js';
 
 const EPHEMERAL_SECRET = crypto.randomBytes(32).toString('hex');
 
-function getSessionSecret(): string {
+export function getSessionSecret(): string {
   return process.env.SESSION_SECRET?.trim() || EPHEMERAL_SECRET;
+}
+
+export function createSignedCadDownloadToken(fileId: string, ttlMs = 7 * 24 * 60 * 60 * 1000): { exp: number; sig: string } {
+  const exp = Date.now() + ttlMs;
+  const sig = crypto
+    .createHmac('sha256', getSessionSecret())
+    .update(`cad:${fileId}:${exp}`)
+    .digest('base64url');
+  return { exp, sig };
+}
+
+export function verifySignedCadDownloadToken(fileId: string, expRaw: unknown, sigRaw: unknown): boolean {
+  const exp = Number(expRaw);
+  const sig = typeof sigRaw === 'string' ? sigRaw.trim() : '';
+  if (!Number.isFinite(exp) || exp < Date.now() || !sig) return false;
+  const expected = crypto
+    .createHmac('sha256', getSessionSecret())
+    .update(`cad:${fileId}:${exp}`)
+    .digest('base64url');
+  return safeEqualString(sig, expected);
 }
 
 export function hashPassword(password: string): string {
