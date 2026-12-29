@@ -51,7 +51,7 @@ import {
   isSmtpConfigured,
   verifySmtpConnection,
 } from './server/email.js';
-import { flushDbWrites, getMysqlStatus, recordActivityLog } from './server/db.js';
+import { closeDbPool, flushDbWrites, getMysqlStatus, recordActivityLog } from './server/db.js';
 import { streamCompanyBrochurePdf } from './server/brochure.js';
 import { streamQuotationPdf } from './server/quotationPdf.js';
 
@@ -129,10 +129,32 @@ async function startServer() {
   app.use(express.json({ limit: '1mb' }));
   app.use(express.urlencoded({ extended: false }));
 
-  // Basic security headers for API responses
-  app.use((_req, res, next) => {
+  // Basic security headers + optional CORS allowlist for separate frontend hosting (e.g., Netlify)
+  const allowedOrigins = new Set(
+    (process.env.ALLOWED_ORIGINS || '')
+      .split(',')
+      .map((s) => s.trim().replace(/\/+$/, ''))
+      .filter(Boolean)
+  );
+  if (process.env.APP_URL?.trim()) {
+    allowedOrigins.add(process.env.APP_URL.trim().replace(/\/+$/, ''));
+  }
+
+  app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    const origin = req.headers.origin?.replace(/\/+$/, '');
+    if (origin && allowedOrigins.has(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+      if (req.method === 'OPTIONS') {
+        res.status(204).end();
+        return;
+      }
+    }
     next();
   });
 
@@ -2284,7 +2306,7 @@ STRICT RULES:
   });
 
   const shutdown = () => {
-    void flushDbWrites().finally(() => {
+    void closeDbPool().finally(() => {
       server.close(() => process.exit(0));
     });
   };

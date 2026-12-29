@@ -27,14 +27,40 @@ export interface DbConfig {
 }
 
 export function getDbConfig(): DbConfig {
-  const rawDbName = (process.env.DB_NAME || 'desai_engineering').trim();
+  // Support explicit DB_* variables first, then Railway's standard MYSQL* / URL variables
+  const urlRaw = (process.env.MYSQL_PUBLIC_URL || process.env.MYSQL_URL || process.env.DATABASE_URL || '').trim();
+  let urlCfg: Partial<DbConfig> = {};
+  if (urlRaw) {
+    try {
+      const u = new URL(urlRaw);
+      if (u.protocol === 'mysql:' || u.protocol === 'mysql2:') {
+        urlCfg = {
+          host: u.hostname,
+          port: u.port ? Number(u.port) : 3306,
+          user: decodeURIComponent(u.username || ''),
+          password: decodeURIComponent(u.password || ''),
+          database: u.pathname.replace(/^\/+/, ''),
+        };
+      }
+    } catch {
+      // Ignore invalid URL and fall back to discrete env vars
+    }
+  }
+
+  const rawDbName = (
+    process.env.DB_NAME ||
+    process.env.MYSQLDATABASE ||
+    urlCfg.database ||
+    'desai_engineering'
+  ).trim();
   // Restrict database identifier to safe characters for CREATE DATABASE / USE
   const database = /^[A-Za-z0-9_]+$/.test(rawDbName) ? rawDbName : 'desai_engineering';
+
   return {
-    host: (process.env.DB_HOST || 'localhost').trim(),
-    port: Number(process.env.DB_PORT || 3306),
-    user: (process.env.DB_USER || 'root').trim(),
-    password: process.env.DB_PASSWORD ?? '',
+    host: (process.env.DB_HOST || process.env.MYSQLHOST || urlCfg.host || 'localhost').trim(),
+    port: Number(process.env.DB_PORT || process.env.MYSQLPORT || urlCfg.port || 3306),
+    user: (process.env.DB_USER || process.env.MYSQLUSER || urlCfg.user || 'root').trim(),
+    password: process.env.DB_PASSWORD ?? process.env.MYSQLPASSWORD ?? urlCfg.password ?? '',
     database,
   };
 }
@@ -57,29 +83,40 @@ export function getDbPool(): Pool | null {
 }
 
 function getMysqlAuthOptions(cfg: DbConfig) {
-  const isLocal = cfg.host === 'localhost' || cfg.host === '127.0.0.1' || cfg.host === '::1';
   const useSsl = process.env.DB_SSL?.trim().toLowerCase() === 'true';
+  const allowKey = process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL?.trim().toLowerCase();
+  const isLocal = cfg.host === 'localhost' || cfg.host === '127.0.0.1' || cfg.host === '::1';
+  const allowPublicKeyRetrieval = allowKey === 'true' || (!useSsl && (isLocal || allowKey !== 'false'));
   return {
     ...(useSsl ? { ssl: { rejectUnauthorized: true } } : {}),
-    ...(!useSsl && isLocal ? { allowPublicKeyRetrieval: true } : {}),
+    ...(allowPublicKeyRetrieval ? { allowPublicKeyRetrieval: true } : {}),
   };
 }
 
 async function ensureDatabaseExists(cfg: DbConfig): Promise<void> {
-  const bootstrap = await mysql.createConnection({
-    host: cfg.host,
-    port: cfg.port,
-    user: cfg.user,
-    password: cfg.password,
-    connectTimeout: 8000,
-    ...getMysqlAuthOptions(cfg),
-  });
+  let bootstrap: mysql.Connection | null = null;
   try {
+    bootstrap = await mysql.createConnection({
+      host: cfg.host,
+      port: cfg.port,
+      user: cfg.user,
+      password: cfg.password,
+      connectTimeout: 10000,
+      ...getMysqlAuthOptions(cfg),
+    });
     await bootstrap.query(
       `CREATE DATABASE IF NOT EXISTS \`${cfg.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
     );
+  } catch (err) {
+    const code = (err as { code?: string })?.code;
+    // Managed MySQL providers (e.g. Railway) pre-create the database and may restrict CREATE DATABASE
+    if (code === 'ER_DBACCESS_DENIED_ERROR' || code === 'ER_SPECIFIC_ACCESS_DENIED_ERROR') {
+      console.warn(`[MySQL] Skipping CREATE DATABASE (restricted on host); connecting directly to '${cfg.database}'.`);
+    } else {
+      throw err;
+    }
   } finally {
-    await bootstrap.end();
+    if (bootstrap) await bootstrap.end().catch(() => {});
   }
 }
 
@@ -331,7 +368,9 @@ export async function initMysql(): Promise<{ connected: boolean; error: string |
       password: cfg.password,
       database: cfg.database,
       waitForConnections: true,
-      connectionLimit: 10,
+      connectionLimit: 5,
+      maxIdle: 2,
+      idleTimeout: 60000,
       queueLimit: 0,
       charset: 'utf8mb4',
       ...getMysqlAuthOptions(cfg),
@@ -894,6 +933,15 @@ export function queueMysqlSync(snapshot: StoreSchema): void {
 
 export async function flushDbWrites(): Promise<void> {
   await persistChain;
+}
+
+export async function closeDbPool(): Promise<void> {
+  await flushDbWrites();
+  if (pool) {
+    await pool.end().catch(() => {});
+    pool = null;
+    dbConnected = false;
+  }
 }
 
 export async function recordActivityLog(entry: {
